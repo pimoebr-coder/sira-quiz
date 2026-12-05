@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0f6e5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="اختبارات السيرة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="اختبارات مقرر السيرة النبوية — إعداد إبراهيم أحمد">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>اختبارات مقرر السيرة — إعداد إبراهيم أحمد</title>
+<style>
+:root{--bg:#f4f1e8;--card:#fff;--ink:#1f2328;--muted:#66707a;--accent:#0f6e5c;--accent2:#14917a;--soft:#e3f1ed;
+  --gold:#a8741a;--goldsoft:#fbf1dc;--line:#e4e0d5;--ok:#1f8a4c;--oksoft:#e2f5ea;--bad:#c0392b;--badsoft:#fbe5e2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;font-size:17px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Ctext x='160' y='110' text-anchor='middle' transform='rotate(-30 160 110)' font-family='Tahoma' font-size='20' font-weight='700' fill='%230f6e5c'%3E%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%3A %D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85 %D8%A3%D8%AD%D9%85%D8%AF%3C/text%3E%3C/svg%3E")}
+.app{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:16px 14px 40px;min-height:100%}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 8px 24px rgba(15,110,92,.25)}
+.hero .logo{font-size:46px;line-height:1}
+.hero h1{margin:8px 0 4px;font-size:26px}
+.hero p{margin:0;opacity:.92}
+.by{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:30px;padding:3px 16px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--accent)}
+.card ul{margin:0;padding-right:20px}
+.card li{margin:4px 0}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+input.t{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input.t:focus{outline:none;border-color:var(--accent)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;background:var(--accent);color:#fff;margin-top:12px;box-shadow:0 4px 0 #0a5245}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #0a5245}
+.btn.gold{background:var(--gold);box-shadow:0 4px 0 #7d5410}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.topbar .hi{font-weight:800;color:var(--accent)}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.progress{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0 2px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#d9a53e);width:0;transition:width .4s}
+.levels{display:grid;gap:10px;margin-top:12px}
+.lvl{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:right;font:inherit;color:inherit;width:100%}
+.lvl .ic{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:var(--soft);border-radius:14px;flex-shrink:0}
+.lvl .tx{flex:1}
+.lvl .tx b{display:block;font-size:17px}
+.lvl .tx small{color:var(--muted)}
+.lvl .st{font-size:18px;letter-spacing:1px;white-space:nowrap}
+.lvl.done{border-color:var(--accent)}
+.lvl.locked{opacity:.5;cursor:not-allowed}
+.lvl.final .ic{background:var(--goldsoft)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.timer{position:relative;width:54px;height:54px;flex-shrink:0}
+.timer svg{transform:rotate(-90deg)}
+.timer span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px}
+.qtext{font-size:20px;font-weight:700;margin:14px 0 10px;line-height:1.8}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:right;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 16px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent2)}
+.opt.ok{background:var(--oksoft);border-color:var(--ok);font-weight:700}
+.opt.bad{background:var(--badsoft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.tf .opt{text-align:center;font-weight:800;font-size:19px}
+.fb{margin-top:12px;border-radius:14px;padding:12px 16px;display:none}
+.fb.on{display:block}
+.fb.ok{background:var(--oksoft);border-right:5px solid var(--ok)}
+.fb.bad{background:var(--badsoft);border-right:5px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.big{font-size:54px;text-align:center;margin:6px 0 0}
+.score{text-align:center;font-size:40px;font-weight:900;color:var(--accent);margin:0}
+.center{text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:var(--soft);border-radius:12px;padding:8px;text-align:center}
+.stats b{display:block;font-size:20px;color:var(--accent)}
+.stats small{color:var(--muted)}
+.review{margin-top:10px;font-size:15px}
+.review .r{border-bottom:1px dashed var(--line);padding:8px 0}
+.review .r:last-child{border:0}
+.review .x{color:var(--bad);font-weight:700}
+.review .c{color:var(--ok);font-weight:700}
+canvas#cv{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.15);margin-top:12px;background:#fff}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}
+.foot b{color:var(--gold)}
+.row{display:flex;gap:10px}
+.row .btn{margin-top:12px}
+.note{font-size:14px;color:var(--muted)}
+/* ---- question types ---- */
+.qtype{display:inline-block;font-size:13px;font-weight:800;border-radius:20px;padding:1px 12px;background:var(--goldsoft);color:var(--gold);margin-top:10px}
+textarea.t{min-height:150px;resize:vertical;line-height:1.8}
+.cnt{font-size:13px;color:var(--muted);text-align:left;margin-top:2px}
+.fb.mid{background:var(--goldsoft);border-right:5px solid var(--gold)}
+.kp{list-style:none;padding:0;margin:6px 0}
+.kp li{margin:2px 0}
+.model{background:rgba(255,255,255,.6);border-radius:10px;padding:8px 12px;margin-top:8px}
+.ozone{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;background:var(--card)}
+.ozone.pool{border-style:solid;background:transparent}
+.chip{border:2px solid var(--accent);background:var(--soft);color:var(--ink);border-radius:30px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.chip i{font-style:normal;color:var(--gold);margin-left:6px}
+.pool .chip{background:var(--card);border-color:var(--line)}
+.chip:disabled{cursor:default}
+.olbl{font-size:14px;color:var(--muted);margin:4px 0}
+/* ---- dialog ---- */
+.dlg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px}
+.dlg.on{display:flex}
+.dlg .box{background:var(--card);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.dlg p{margin:0 0 6px;font-size:18px;font-weight:700;text-align:center}
+/* ---- notes ---- */
+.skipbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;display:flex;gap:8px;border-bottom:1px solid var(--line)}
+.skipbar .btn{margin:0;padding:11px;font-size:16px}
+#notesBody{font-size:16px}
+#notesBody header{text-align:center;padding:10px 0 14px}
+#notesBody header h1{margin:0;font-size:24px;color:var(--accent)}
+#notesBody header p{margin:2px 0;color:var(--muted)}
+#notesBody nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;line-height:2.2}
+#notesBody nav a{color:var(--accent);text-decoration:none;margin-left:12px;font-weight:700;white-space:nowrap}
+#notesBody h2{background:var(--accent);color:#fff;padding:9px 14px;border-radius:10px;font-size:19px;margin:28px 0 10px}
+#notesBody h3{color:var(--accent);font-size:17px;margin:20px 0 6px;border-right:4px solid var(--gold);padding-right:10px}
+#notesBody h4{margin:12px 0 4px;color:var(--gold)}
+#notesBody .card{padding:12px 14px;margin:8px 0}
+#notesBody ul,#notesBody ol{margin:4px 0;padding-right:22px}
+#notesBody b{color:var(--accent)}
+#notesBody mark{background:#fff0b3;color:inherit;padding:0 3px;border-radius:3px}
+#notesBody q{color:var(--gold);font-weight:600}
+#notesBody q::before,#notesBody q::after{content:""}
+#notesBody .tip{background:var(--goldsoft);border-right:4px solid var(--gold);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+#notesBody .tip::before{content:"💡 للحفظ: ";font-weight:700;color:var(--gold)}
+#notesBody .chain{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#notesBody .chain span{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-weight:600;font-size:15px}
+#notesBody .chain span:not(:last-child)::after{content:" ←";color:var(--muted);font-weight:400}
+#notesBody table{width:100%;border-collapse:collapse;margin:8px 0;background:var(--card);font-size:15px}
+#notesBody th,#notesBody td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:right}
+#notesBody th{background:var(--soft);color:var(--accent)}
+#notesBody td:first-child{font-weight:700}
+#notesBody .wives{counter-reset:w;list-style:none;padding:0}
+#notesBody .wives>li{counter-increment:w;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0}
+#notesBody .wives>li>strong::before{content:counter(w) ". ";color:var(--gold)}
+#notesBody .year{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0}
+#notesBody .year>.yh{font-weight:800;color:var(--gold);font-size:17px}
+#notesBody .note{font-size:13px}
+#notesBody .credit{display:inline-block;margin-top:6px;background:var(--goldsoft);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:1px 14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ========== INTRO ========== -->
+<section class="screen on" id="s-intro">
+  <div class="hero">
+    <div class="logo">📖</div>
+    <h1>اختبارات مقرر السيرة النبوية</h1>
+    <p>راجع كل كلمة في المقرر… مستوى بمستوى</p>
+    <div class="by">إعداد: إبراهيم أحمد</div>
+  </div>
+
+  <div class="card">
+    <h2>نبذة عن المقرر</h2>
+    <p style="margin:0 0 6px">مقرر مختصر في سيرة النبي محمد ﷺ للمبتدئين، مقسّم إلى أربعة أبواب:</p>
+    <ul>
+      <li><b>الباب الأول:</b> اسمه ونسبه الشريف وزوجاته وأبناؤه ومقتنياته.</li>
+      <li><b>الباب الثاني:</b> صفاته الخَلْقية والخُلُقية.</li>
+      <li><b>الباب الثالث:</b> سيرته ومغازيه من المولد إلى الوفاة.</li>
+      <li><b>الباب الرابع:</b> معجزاته وخصائصه.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>إزاي التطبيق بيشتغل؟</h2>
+    <ul>
+      <li>قبل الاختبار هتلاقي <b>📘 مذكرة الملخص</b> كاملة تراجع منها، وتقدر <b>تتخطاها</b> وتدخل على الاختبار على طول.</li>
+      <li><b>10 مستويات</b> بتغطي المقرر كله، وآخرها <b>الاختبار الشامل</b>.</li>
+      <li>أنواع الأسئلة: <b>اختيار من متعدد</b> · <b>صح وخطأ</b> · <b>أكمل الفراغ</b> · <b>رتّب</b> · <b>مقالي</b> ✍️.</li>
+      <li>الأسئلة المقالية بتتصحح بالنقاط الأساسية اللي في المقرر، وبتاخد درجة جزئية على اللي كتبته، وبعدها تشوف الإجابة النموذجية.</li>
+      <li>كل سؤال له <b>وقت محدد</b> ⏱️ (المقالي وقته أطول)، ولو الوقت خلص بيتصحح اللي كتبته لحد اللحظة دي.</li>
+      <li>لازم تجيب <b>70٪</b> على الأقل عشان يتفتح المستوى اللي بعده.</li>
+      <li>النجوم: ⭐ من 70٪ · ⭐⭐ من 80٪ · ⭐⭐⭐ من 90٪.</li>
+      <li>بعد كل إجابة هتشوف <b>الإجابة الصح وشرحها</b> عشان تثبت المعلومة.</li>
+      <li>لما تخلّص المستويات كلها تاخد <b>شهادة إلكترونية</b> 🎓 باسمك وتقدر تحمّلها.</li>
+      <li>تقدّمك بيتحفظ على جهازك، وتقدر تكمّل في أي وقت.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <label class="f" for="nm">اكتب اسمك (هيتكتب في الشهادة)</label>
+    <input class="t" id="nm" maxlength="40" placeholder="الاسم بالكامل" autocomplete="name">
+    <button class="btn" id="startBtn">ابدأ 🚀</button>
+  </div>
+  <div class="foot">تصميم وإعداد: <b>إبراهيم أحمد</b></div>
+</section>
+
+<div class="dlg" id="dlg"><div class="box"><p id="dlgMsg"></p>
+  <button class="btn" id="dlgYes">تأكيد</button><button class="btn ghost" id="dlgNo">لا، كمّل</button></div></div>
+
+<!-- ========== NOTES ========== -->
+<section class="screen" id="s-notes">
+  <div class="skipbar">
+    <button class="btn" id="skipNotes">تخطّي والدخول للاختبار ←</button>
+  </div>
+  <div id="notesBody">
+
+<header>
+  <h1>مُقرَّر السِّيرة — ملخّص نقاط للحفظ</h1>
+  <p>برنامج غِراس العام · أكاديمية غراس العلم</p>
+  <div class="credit">إعداد: إبراهيم أحمد</div>
+  <p class="note">كل معلومة في الملف مكتوبة هنا كنقطة. الكلمات المظلَّلة هي اللي غالبًا بتيجي في الأسئلة.</p>
+</header>
+
+<nav>
+  <a href="#intro">المقدمة</a>
+  <a href="#b1">الباب الأول</a>
+  <a href="#b2">الباب الثاني</a>
+  <a href="#b3">الباب الثالث</a>
+  <a href="#years">أحداث السنوات</a>
+  <a href="#b4">الباب الرابع</a>
+  <a href="#review">مراجعة الأرقام</a>
+</nav>
+
+<!-- ================= المقدمة ================= -->
+<h2 id="intro">المقدمة</h2>
+<div class="card">
+<ul>
+  <li>من توفيق الله للعبد أن يطّلع على <b>سيرة نبيه ﷺ</b>: يدرس حياته وهديه وسنّته ← فيعلو في <b>محبته</b> ويمتلئ رغبة في <b>الاتّباع</b>.</li>
+  <li>لا يصلح لمسلم (فضلًا عن طالب العلم) أن يقصّر في هذا الميدان، بل يتابع النظر في السيرة ويكون له زاد بين الحين والحين:
+    <ul><li>يعكف على <b>كتاب</b> في السيرة، أو ينتسب لـ<b>دورة</b> متخصصة، أو يتابع <b>برنامجًا</b>.</li></ul></li>
+  <li>فائدة ذلك: دوام <b>يقظة المحبة</b> الصادقة في القلب + حسن <b>الفهم</b> لمنهج النبي ﷺ + حضور التفاصيل النافعة.</li>
+  <li>هذه الدورة: نبذة مختصرة <b>للمبتدئ</b>، خطوة تمهيدية تفتح الباب لما بعدها.</li>
+  <li>المقرر مقسّم إلى <mark>أربعة أبواب</mark>:
+    <ol>
+      <li><b>الباب الأول:</b> اسمه ونسبه الشريف وزوجاته وبناته ومقتنياته.</li>
+      <li><b>الباب الثاني:</b> صفاته الخَلْقية والخُلُقية.</li>
+      <li><b>الباب الثالث:</b> سيرته ومغازيه.</li>
+      <li><b>الباب الرابع:</b> معجزاته وخصائصه.</li>
+    </ol></li>
+</ul>
+<div class="tip">الأبواب الأربعة = «اسم ← صفات ← سيرة ← معجزات».</div>
+</div>
+
+<!-- ================= الباب الأول ================= -->
+<h2 id="b1">الباب الأول: اسمه ونسبه وزوجاته وأبناؤه ومقتنياته</h2>
+
+<h3>أولًا: اسمه</h3>
+<div class="card">
+<ul>
+  <li>هو <mark>أبو القاسم مُحمّد</mark> ﷺ.</li>
+  <li>من أسمائه (8 أسماء غير محمد):
+    <ol>
+      <li><b>أحمد</b></li><li><b>الماحي</b></li><li><b>العاقب</b></li><li><b>الحاشر</b></li><li><b>المُقَفِّي</b></li>
+      <li><b>نبيّ الملحمة</b></li><li><b>نبيّ المرحمة</b></li><li><b>نبيّ التوبة</b></li>
+    </ol>
+  </li>
+</ul>
+<div class="tip">«أحمد الماحي العاقب الحاشر المقفّي» + ثلاثة «نبيّ»: الملحمة، المرحمة، التوبة.</div>
+</div>
+
+<h3>ثانيًا: نسبه</h3>
+<div class="card">
+<p><b>نسب أبيه:</b></p>
+<div class="chain">
+  <span>محمد</span><span>عبد الله</span><span>عبد المطّلب</span><span>هاشم</span><span>عبد مناف</span><span>قُصَيّ</span><span>كِلاب</span><span>مُرّة</span><span>كعب</span><span>لُؤَيّ</span><span>غالب</span><span>فِهْر</span><span>مالك</span><span>النَّضْر</span><span>كِنانة</span><span>خُزَيمة</span><span>مُدرِكة</span><span>إلياس</span><span>مُضَر</span><span>نِزار</span><span>مَعَدّ</span><span>عدنان</span>
+</div>
+<ul>
+  <li>النسب <b>بعد عدنان مختلف فيه</b>، ما عدا كونه من <mark>ولد إسماعيل بن إبراهيم</mark> عليهما السلام ← هذا <b>متّفق عليه</b>.</li>
+  <li><b>أمّه:</b> <mark>آمنة بنت وهب</mark> بن عبد مناف بن زُهرة بن كلاب بن مرة بن كعب بن لؤي بن غالب.</li>
+  <li>تلتقي أمّه مع النبي ﷺ في النسب عند <mark>كِلاب</mark>.</li>
+</ul>
+<div class="tip">احفظ النسب مجموعات: (عبد الله – عبد المطلب – هاشم – عبد مناف) · (قصي – كلاب – مرة – كعب) · (لؤي – غالب – فهر – مالك) · (النضر – كنانة – خزيمة – مدركة) · (إلياس – مضر – نزار – معد – عدنان).</div>
+</div>
+
+<h3>ثالثًا: زوجاته — <mark>إحدى عشرة امرأة</mark> على الصحيح (بالترتيب)</h3>
+<ol class="wives">
+  <li><strong>خديجة بنت خُوَيلد</strong>
+    <ul>
+      <li>تزوّجها <b>قبل البعثة</b> وهو ابن <mark>25</mark> سنة.</li>
+      <li>لم يتزوّج غيرها في حياتها لجلالها وعِظَم محلّها عنده.</li>
+      <li>هي <b>أمّ ولده</b> ﷺ.</li>
+      <li>آمنت به وساندته في دعوته بما وهبها الله من <b>حكمة وسداد رأي ومال</b>.</li>
+    </ul></li>
+  <li><strong>سَوْدة بنت زَمْعة</strong>
+    <ul>
+      <li>تزوّجها <b>بمكة قبل الهجرة</b>، بعد موت خديجة.</li>
+      <li>لمّا كبرت في السن <mark>وهبت يومها لعائشة</mark>.</li>
+      <li>عُمّرت حتى أواخر <b>خلافة عمر بن الخطاب</b>.</li>
+    </ul></li>
+  <li><strong>عائشة بنت أبي بكر</strong>
+    <ul>
+      <li>لم يتزوّج <mark>بِكرًا غيرها</mark>.</li>
+      <li>عقد عليها <b>بمكة</b> وبنى بها <b>بالمدينة</b>.</li>
+      <li>تُوفّي عنها وهي ابنة <mark>18</mark> عامًا.</li>
+      <li>روت عنه الحديث، وبلغت في العلم مبلغًا عظيمًا.</li>
+      <li>توفّيت عام <mark>58 هـ</mark> ودُفنت <b>بالبقيع</b>.</li>
+    </ul></li>
+  <li><strong>حفصة بنت عمر</strong>
+    <ul>
+      <li>تزوّجها <b>ثيّبًا في المدينة</b>.</li>
+      <li>عُرفت بـ<mark>الصوّامة القوّامة</mark>.</li>
+    </ul></li>
+  <li><strong>أم سلمة — واسمها هند بنت أبي أمية</strong>
+    <ul>
+      <li>من السابقات إلى <b>الهجرة إلى الحبشة</b> مع زوجها <b>أبي سلمة المخزومي</b>، ثم هاجرت إلى المدينة.</li>
+      <li>كانت <mark>آخر أزواجه وفاةً</mark>.</li>
+    </ul></li>
+  <li><strong>زينب بنت جحش</strong>
+    <ul>
+      <li><b>ابنة عمّة</b> النبي ﷺ.</li>
+      <li>كانت تفاخر نساءه: أن <mark>الله زوّجها من فوق سبع سماوات</mark>، وهنّ زوّجهنّ أهلوهنّ.</li>
+      <li>كانت زوجة <b>زيد بن حارثة</b> (مُتبنَّى النبي)، فلما طلّقها أمر الله نبيّه بالزواج منها <mark>ليُبطل حكم التبنّي</mark>.</li>
+    </ul></li>
+  <li><strong>زينب بنت خُزيمة</strong>
+    <ul>
+      <li>تُكنّى <mark>أمّ المساكين</mark> لكثرة إطعامها المساكين.</li>
+      <li>توفّيت في حياة النبي ﷺ <b>سنة 4 هـ</b>، وكانت <b>ثاني زوجاته وفاةً بعد خديجة</b>.</li>
+    </ul></li>
+  <li><strong>جُوَيرية بنت الحارث</strong>
+    <ul>
+      <li>من <b>بني المصطلق</b>، سُبيت في <b>غزوة بني المصطلق</b>.</li>
+      <li>اشتراها النبي ﷺ ثم <b>أعتقها وتزوّجها</b>.</li>
+    </ul></li>
+  <li><strong>صفيّة بنت حُيَيّ بن أخطب</strong>
+    <ul>
+      <li>اصطفاها لنفسه من <mark>غنائم خيبر</mark>، فأعتقها وبنى بها.</li>
+    </ul></li>
+  <li><strong>رملة بنت أبي سفيان — تُكنّى أمّ حبيبة</strong>
+    <ul>
+      <li>تزوّجها <mark>بالحبشة</mark> بعد أن تنصّر زوجها وطلّقها.</li>
+      <li>وكّلت الصحابي <b>خالد بن سعيد بن العاص</b>.</li>
+      <li>أمهرها <b>النجاشي</b> عن رسول الله <mark>400 دينار</mark>.</li>
+    </ul></li>
+  <li><strong>ميمونة بنت الحارث</strong>
+    <ul>
+      <li>وقع الخلاف: هل عقد عليها وهو <b>حلال</b> أم <b>مُحرِم</b>؟</li>
+      <li>الصحيح: كان <mark>حلالًا</mark>، لما رواه <b>مسلم</b> من حديث ميمونة.</li>
+    </ul></li>
+</ol>
+<div class="tip">الترتيب: «خديجة، سودة، عائشة، حفصة، أم سلمة، زينب ج، زينب خ، جويرية، صفية، أم حبيبة، ميمونة».
+أوّلهنّ وفاة خديجة ← ثانيهنّ زينب بنت خزيمة ← آخرهنّ وفاة أم سلمة.</div>
+
+<h3>رابعًا: أبناؤه</h3>
+<div class="card">
+<ul>
+  <li><b>الذكور (3):</b>
+    <ul>
+      <li><mark>القاسم</mark> ← وبه يُكنّى (أبو القاسم).</li>
+      <li><mark>عبد الله</mark> ← ويقال له <b>الطيّب الطاهر</b> لأنه وُلد في الإسلام.</li>
+      <li><mark>إبراهيم</mark> ← من <b>مارية القبطية</b>.</li>
+    </ul></li>
+  <li><b>الإناث (4):</b> <mark>زينب، رقيّة، أم كلثوم، فاطمة الزهراء</mark>.</li>
+  <li>كل أولاده ماتوا قبله <b>إلا فاطمة</b>، لحقته بعد وفاته بـ<mark>ستة أشهر</mark> على المشهور.</li>
+</ul>
+</div>
+
+<h3>خامسًا: مقتنياته (عُرفت بأسمائها)</h3>
+<table>
+  <tr><th>النوع</th><th>أسماؤها</th></tr>
+  <tr><td>الأفراس (الخيل)</td><td>سَكْب، لِزاز، ظَرِب، سَبْحة، وغيرها</td></tr>
+  <tr><td>البغال</td><td>دُلدُل، فضّة، الأيلية، وغيرها</td></tr>
+  <tr><td>الجمال والنوق</td><td><mark>القصواء</mark>، العضباء، الشهباء، الحنّاء، عُرَيس، بُغوم، السمراء، وغيرها كثير</td></tr>
+  <tr><td>السلاح</td><td>الرماح، الأقواس، التروس، السيوف، الدروع، الخوذات — وكان يسمّيها</td></tr>
+  <tr><td>أقداحه وآنيته</td><td>الريّان، المُغيث، الصادرة · ومن الآنية: أقداح، مِرْكَن للحنّاء، قصعة، رَبْعة، سرير، وغيره</td></tr>
+</table>
+<div class="tip">«سكب لزاز» خيل · «دلدل فضة» بغال · «القصواء العضباء» نوق · «الريّان المغيث» أقداح.</div>
+
+<!-- ================= الباب الثاني ================= -->
+<h2 id="b2">الباب الثاني: صفاته الخَلْقية والخُلُقية</h2>
+
+<h3>أولًا: صفاته الخَلْقية (شكله ﷺ)</h3>
+<table>
+  <tr><th>العضو</th><th>الوصف (ومعناه)</th></tr>
+  <tr><td>شعره</td><td><mark>رَجِل الشعر</mark>: ليس مسترسلًا ولا جعدًا، فيه تَثَنٍّ خفيف · يصل لشحمة أذنه أو منتصفها وقد يصل لمنكبيه · يفرقه أو يرسله للخلف · في آخر عمره حرص أن <b>يفرقه مخالفةً لأهل الكتاب</b></td></tr>
+  <tr><td>جبينه</td><td>واسع الجبين</td></tr>
+  <tr><td>الحواجب</td><td><b>أزجّ</b>، أقرن، دقيق الحواجب، طويلها <b>بغير قَرَن</b></td></tr>
+  <tr><td>العين</td><td><mark>أشكل العين</mark> = في بياضها حُمرة · <mark>أدعج العينين</mark> = فيهما سعة وشدة سواد · طويل الأشفار = الأهداب</td></tr>
+  <tr><td>أنفه</td><td><mark>أقنى العِرنين</mark> (العرنين = الأنف) = مرتفع القصبة · غير أشمّ = ليس مرتفع الأرنبة</td></tr>
+  <tr><td>فمه</td><td><b>ضليع الفم</b> = واسعه · <b>أفلج الثنيّتين</b></td></tr>
+  <tr><td>خدّه</td><td>سهل الخدّين، غير مكتنزين، فيهما لين</td></tr>
+  <tr><td>لحيته</td><td><b>كثّ اللحية</b></td></tr>
+  <tr><td>وجهه</td><td>ليس على تمام الاستدارة، ضخم الرأس</td></tr>
+  <tr><td>عنقه</td><td>ليست طويلة ولا قصيرة، كاملة الحسن <mark>كإبريق الفضة</mark> في اللمعان والوضاءة</td></tr>
+  <tr><td>ظهره</td><td>بعيد ما بين المنكبين، عظيم رؤوس المنكبين والكاهل · بين كتفيه <mark>خاتم النبوة</mark>: بروز لحمي بحجم <b>بيض الحَجَلة</b>، لونه كلون سائر الجسد</td></tr>
+  <tr><td>صدره</td><td>واسع الصدر، <b>أجرد</b> من الشعر إلا قليلًا · <mark>طويل المَسْرُبة</mark> = خيط شعر رفيع من أعلى الصدر إلى السرّة</td></tr>
+  <tr><td>بطنه</td><td>بطنه وصدره <b>سواء</b>، ليس بسمين</td></tr>
+  <tr><td>يده</td><td>طويل الزند باعتدال، أشعر الذراعين والكتفين، لا عُقد فيها ولا نتوء</td></tr>
+  <tr><td>كفّه</td><td>غليظ الكف مع ليونة، واسع الراحة</td></tr>
+  <tr><td>قدمه</td><td>عريض القدمين، فيهما غلظة وليونة · <b>مسيحتان</b> ينبو عنهما الماء · مستدير الأخمصين من جوانبهما · قليل لحم العقب من الخلف</td></tr>
+  <tr><td>مفاصله</td><td><b>ضخم الكراديس</b></td></tr>
+  <tr><td>لون بشرته</td><td><mark>أزهر اللون</mark> = أبيض مُشرَب بحمرة</td></tr>
+  <tr><td>طوله</td><td><mark>مربوع القامة</mark>، أقرب إلى الطول</td></tr>
+  <tr><td>مشيته</td><td><b>تقلّع وتكفّؤ</b> · يتقلّع = يرفع قدمه عن الأرض ولا يمسح مسحًا · يتكفّأ = يمشي بقوة واتزان دون اضطراب</td></tr>
+  <tr><td>نظره</td><td>نظره إلى الأرض أكثر من نظره للسماء · ينظر للأشياء ملاحظة ولا يطيل النظر فيها</td></tr>
+  <tr><td>ابتسامته</td><td>كان <b>بسّامًا</b>، ضحكه التبسّم، وقد تبدو <b>نواجذه</b> · صوته في الضحك يسمعه القريب دون البعيد</td></tr>
+</table>
+<div class="tip">الكلمات الغريبة ومعانيها هي أكثر شيء بيتسأل عليه: رَجِل · أشكل · أدعج · أقنى العرنين · ضليع الفم · المسربة · الكراديس · أزهر · مربوع · التقلّع والتكفّؤ.</div>
+
+<h3>ثانيًا: صفاته الخُلُقية (أخلاقه ﷺ)</h3>
+<div class="card">
+<p>جمع ﷺ أكرم الأخلاق وأرفعها وأحسنها، فقد كان:</p>
+<ul>
+  <li><b>خُلقه القرآن</b>: يأتمر بأمره ويكفّ عن نهيه · سُئلت عائشة عن خلقه فقالت: <q>«كان خلقه القرآن، يغضب بغضبه ويرضى برضاه»</q>.</li>
+  <li><b>لا يغضب لنفسه</b> إلا أن تُنتهك حرمة الله · عائشة: <q>«ما رأيت رسول الله منتصرًا من مظلمة ظُلمها قطّ ما لم تُنتهك محارم الله، فإذا انتُهك من محارم الله شيء كان أشدّهم في ذلك غضبًا، وما خُيّر بين أمرين إلا اختار أيسرهما ما لم يكن مأثمًا»</q>.</li>
+  <li><b>لا يُسأل حاجة فيمنع</b> · جابر بن عبد الله: <q>«ما سُئل النبي ﷺ عن شيء قطّ فقال: لا»</q>.</li>
+  <li><b>أشجع الناس</b>، وأشجع ما يكون عند شدّة الحرب:
+    <ul>
+      <li>عليّ: <q>«كنا إذا احمرّ البأس ولقي القومُ القومَ اتّقينا برسول الله ﷺ، فما يكون منّا أحد أدنى من القوم منه»</q>.</li>
+      <li><mark>يوم حُنين</mark> لما انهزم الجيش وفرّ الناس: أقدم ﷺ على <b>بغلته</b>، و<b>أبو سفيان بن الحارث</b> آخذ بلجامها، وهو يقول بصوت عالٍ: <q>«أنا النبيّ لا كذب، أنا ابن عبد المطلب»</q>.</li>
+    </ul></li>
+  <li><b>كريمًا</b>، أجود ما يكون في <mark>رمضان</mark>:
+    <ul>
+      <li>أنس بن مالك: <q>«كان النبي ﷺ أحسن الناس، وأجود الناس، وأشجع الناس»</q>.</li>
+      <li>ابن عباس: <q>«كان رسول الله ﷺ أجود الناس بالخير، وكان أجود ما يكون في شهر رمضان»</q>.</li>
+    </ul></li>
+  <li><b>أعلم الخلق بالله وأخشاهم له</b> · الحديث: <q>«أما والله إني لأخشاكم لله وأتقاكم له»</q>.</li>
+  <li><b>أفصح الخلق نطقًا</b>، أوتي <mark>جوامع الكلم</mark> · الحديث: <q>«وأُعطيت جوامع الكلم»</q>.
+    <ul>
+      <li>قال <b>الخطّابي</b>: لمّا وضع الله رسوله موضع البلاغ ونصبه منصب البيان، اختار له من اللغات <b>أعربها</b> ومن الألسن <b>أفصحها وأبينها</b>، ثم أمدّه بجوامع الكلم.</li>
+      <li>ومن فصاحته أنه تكلّم بألفاظ <b>لم تُسمع من العرب قبله</b>، تجري مجرى الأمثال، مثل:
+        <ul>
+          <li><mark>«مات حَتْفَ أنفه»</mark></li>
+          <li><mark>«حَمِيَ الوطيس»</mark></li>
+          <li><mark>«لا يُلدغ المؤمن من جُحر مرتين»</mark></li>
+        </ul></li>
+    </ul></li>
+  <li><b>أنصح الخلق للخلق</b>.</li>
+  <li><b>أحلم الناس، وأشدّهم تواضعًا ووقارًا</b>:
+    <ul>
+      <li>أتاه رجل فأخذته رِعدة، فقال ﷺ: <q>«هوّن عليك، فإني لست بملك، إنما أنا ابن امرأة من قريش كانت تأكل القديد»</q>.</li>
+      <li>ويقول: <q>«إنما أنا عبد، آكل كما يأكل العبد، وأجلس كما يجلس العبد»</q>.</li>
+    </ul></li>
+  <li><b>متخشّعًا في جلسته</b> · <b>قَيْلة بنت مَخْرَمة</b> رأته قاعدًا <mark>القُرفصاء</mark>، فقالت: <q>«فلما رأيت رسول الله ﷺ المتخشّع في الجلسة أُرعدت من الفَرَق»</q> (الفَرَق = الخوف).</li>
+  <li><b>بسّامًا</b>، لا يضحك إلا تبسّمًا، ويحب <b>الفأل الحسن</b> · عبد الله بن الحارث: <q>«ما رأيت أحدًا أكثر تبسّمًا من رسول الله ﷺ»</q>.</li>
+  <li><b>حييًّا</b>، وهو القائل: <q>«استحييت من ربي»</q> · أبو سعيد الخدري: <q>«كان رسول الله ﷺ أشدّ حياءً من العذراء في خِدرها»</q>.</li>
+  <li><b>رحيمًا بالمؤمنين</b>، رفيقًا بهم، <b>ليّن العريكة</b> · قال تعالى: ﴿بِالْمُؤْمِنِينَ رَءُوفٌ رَحِيمٌ﴾.</li>
+  <li><b>صادقًا</b> بل أصدق الناس لهجةً، <b>أمينًا</b>، لا يخدع ولا يمكر:
+    <ul>
+      <li><mark>يوم الفتح</mark> جاء <b>عثمان بن عفان</b> بـ<b>عبد الله بن أبي سرح</b> فقال: يا رسول الله بايع عبد الله، فنظر إليه <b>ثلاثًا</b> يأبى، ثم بايعه بعد ثلاث.</li>
+      <li>ثم قال لأصحابه: <q>«أما كان فيكم رجل رشيد يقوم إلى هذا حيث رآني كففت يدي عن بيعته فيقتله؟»</q> قالوا: هلّا أومأت إلينا بعينك؟ قال: <q>«إنه لا ينبغي لنبيّ أن تكون له <mark>خائنة الأعين</mark>»</q>.</li>
+    </ul></li>
+  <li><b>حامدًا عابدًا طويل التهجّد</b> · عائشة: كان يقوم من الليل <b>حتى تتفطّر قدماه</b>، فقالت: لِمَ تصنع هذا وقد غفر الله لك ما تقدّم من ذنبك وما تأخّر؟ قال: <q>«أفلا أحبّ أن أكون عبدًا شكورًا»</q>.</li>
+  <li><b>حسن الصوت بالقرآن</b> · البراء بن عازب: <q>«سمعت النبي ﷺ قرأ في <mark>العشاء</mark> بـ<mark>التين والزيتون</mark>، فما سمعت أحدًا أحسن صوتًا منه»</q>.</li>
+  <li><q>«لا يجزي بالسيئة السيئة، ولكن يعفو ويصفح»</q> (حديث عائشة).</li>
+  <li>عائشة: <q>«ما ضرب رسول الله ﷺ خادمًا له ولا امرأة، ولا ضرب بيده شيئًا»</q>.</li>
+  <li><q>«كان يقبل الهدية ويُثيب عليها»</q>.</li>
+  <li><b>لم يشبع من طعام قط</b> · عائشة: <q>«ما شبع آل محمد من خبز الشعير يومين متتابعين حتى قُبض رسول الله»</q>.</li>
+  <li><b>لا يصافح النساء</b> · عائشة: <q>«والله ما مسّت يدُ رسول الله ﷺ يدَ امرأة قطّ، ما كان يبايعهنّ إلا بالكلام»</q>.</li>
+  <li><b>يمشي مع المحتاج في حاجته</b> · أنس: <q>«إن كانت الأَمَة من إماء المدينة لتأخذ بيد النبي ﷺ فتنطلق به حيث شاءت»</q>.</li>
+  <li><b>يختار أيسر الأمور ما لم يكن إثمًا</b> · عائشة: <q>«وما خُيّر بين أمرين إلا اختار أيسرهما ما لم يكن مأثمًا»</q>.</li>
+  <li>يُصغي للمتكلم معه، <b>يضحك لضحكه ويتعجّب لتعجّبه</b>.</li>
+  <li>يُحسن العِشرة ويُداري من حوله، و<b>يبدأ الآخرين بالسلام</b>.</li>
+  <li><b>يعود المريض</b>، ويجالس الفقير، ويكرم الكريم، <b>ولا يواجه أحدًا بشيء يكرهه</b>.</li>
+</ul>
+<div class="tip">اربط كل صفة بالراوي: الحِلم والغضب لله → عائشة · «ما قال لا» → جابر · الشجاعة → عليّ · الجود → أنس وابن عباس · القرفصاء → قيلة · التبسّم → عبد الله بن الحارث · الحياء → أبو سعيد · الصوت بالقرآن → البراء · مشي الأَمَة → أنس.</div>
+</div>
+
+<!-- ================= الباب الثالث ================= -->
+<h2 id="b3">الباب الثالث: سيرته ومغازيه</h2>
+
+<h3>1) ولادته</h3>
+<div class="card"><ul>
+  <li>وُلد <mark>يوم الاثنين</mark> في <mark>ربيع الأول</mark> <mark>عام الفيل</mark>.</li>
+  <li>اختُلف في اليوم: المشهور <b>12 ربيع الأول</b>، وقيل 2، وقيل 8 أو 10.</li>
+  <li>وُلد في <b>مكة</b> بعد أن مات أبوه <b>عبد الله</b> ← نشأ <b>يتيمًا</b>، فمكث في رعاية أمّه.</li>
+</ul></div>
+
+<h3>2) رضاعته</h3>
+<div class="card"><ul>
+  <li>أول من أرضعته: <b>أمّه آمنة</b>.</li>
+  <li>ثم <mark>ثُوَيبة</mark> مولاة <b>أبي لهب</b> ← أرضعت معه <b>حمزة</b> و<b>أبا سلمة المخزومي</b> فكانا <b>أخويه من الرضاعة</b>.</li>
+  <li>ثم جاءت مرضعات <b>بني سعد</b> إلى مكة، أخذت كل واحدة رضيعًا إلا <mark>حليمة</mark> لم تظفر برضيع. وكنّ قد أعرضن عنه لأنه <b>يتيم</b> (يطمعن في معروف والد الرضيع).</li>
+  <li>رضيت حليمة باليتيم كي لا ترجع فارغة ورجت البركة ← فما إن ضمّته <b>امتلأ صدرها</b> (وكان مُقحِلًا)، فأرضعته وأرضعت ولدها فأشبعتهما، ونزلت البركة على دابّتها وماشيتها ودارها.</li>
+  <li>علمت أن لليتيم شأنًا، فاستبقته بعد <b>تمام العامين</b> فقبلت أمّه ← مكث في بني سعد <mark>4 أعوام</mark>.</li>
+  <li>قال ﷺ فخرًا: <q>«أنا أعربكم، أنا قرشيّ، واسترضعت في بني سعد بن بكر»</q>.</li>
+  <li>كان من شأن الشرفاء أن يُسترضَعوا في البوادي: <b>فيصحّوا أجسامًا، ويفصحوا لسانًا، ويقووا جَنانًا</b>.</li>
+</ul></div>
+
+<h3>3) حادثة شقّ الصدر</h3>
+<div class="card"><ul>
+  <li>جاء ابن حليمة مسرعًا لأمّه وحدّثها: نزل <b>رجلان يلبسان البياض</b>، أضجعا أخاه القرشي محمدًا، <b>شقّا بطنه وأخرجا منه شيئًا</b> ثم أعاداه.</li>
+  <li>خشيت حليمة وزوجها عليه فأرجعاه إلى أمّه بمكة.</li>
+  <li>أخذته أمّه إلى <mark>يثرب</mark> لزيارة أخوال أبيه من <b>بني النجار</b> ← مرضت في طريق العودة فماتت (بالأبواء)، وهو في <mark>السادسة</mark> من عمره.</li>
+</ul></div>
+
+<h3>4) كفالة جدّه ثم عمّه أبي طالب</h3>
+<div class="card"><ul>
+  <li><mark>أم أيمن بَرَكة</mark> أكملت الطريق به إلى مكة.</li>
+  <li>كفله جدّه <b>عبد المطلب</b> ← لقي منه البرّ والتكريم والمحبة.</li>
+  <li>مات عبد المطلب والنبي في <mark>الثامنة</mark> ← انتقل <b>بوصية جدّه</b> إلى عمّه <b>أبي طالب</b> (شقيق عبد الله والد النبي).</li>
+  <li>بقي في كفالته حتى بلغ رشده، وأحاطه أبو طالب برعايته ونصره بعد البعثة <b>وما أسلمه</b>.</li>
+</ul></div>
+
+<h3>5) عمله قبل البعثة — مهنتان</h3>
+<div class="card"><ol>
+  <li><b>رعي الغنم</b>: أعان عمّه (المعيل لـ<b>عشرة</b> من الولد)، ورعاها <b>على قراريط</b> لأهل مكة.</li>
+  <li><b>التجارة</b>:
+    <ul>
+      <li>الرحلة الأولى: مع عمّه إلى <b>الشام</b> وهو في <mark>الثانية عشرة</mark> ← عند <mark>بُصرى</mark> تفرّس فيه أحد <b>الرهبان</b> النبوة، وأنذر أبا طالب أن يرجعه خوفًا عليه من <b>اليهود</b> فأرجعه.</li>
+      <li>الرحلة الثانية: بمال <b>خديجة</b>، ومعه غلامها <mark>مَيْسرة</mark> ← رأى من أمانته وصدقه العجب. جلس النبي تحت شجرة فقال <b>راهب</b>: «ما نزل تحت هذه الشجرة إلا نبيّ».</li>
+      <li>رجعا بربح وخير، فحدّث ميسرة خديجة ← رغبت في الزواج به.</li>
+    </ul></li>
+</ol>
+<ul>
+  <li><b>زواجه من خديجة:</b> عمره <mark>25</mark>، وهي <b>ثيّب</b> ذات <mark>40</mark>.</li>
+  <li>خرج إلى والدها مع عمّيه <b>حمزة وأبي طالب</b> فخطباها له.</li>
+  <li>كانت من أفضل القرشيات <b>حسبًا</b>، وأكملهنّ <b>عقلًا</b>، وأكثرهن <b>مالًا</b>.</li>
+  <li>أصدقها <mark>20 بَكْرة</mark>، ولم يتزوّج غيرها حتى توفّاها الله.</li>
+</ul></div>
+
+<h3>6) التحكيم في الحجر الأسود</h3>
+<div class="card"><ul>
+  <li>طغى <b>السيل</b> على الكعبة فهدم شيئًا من أركانها ← جمعت قريش <b>المال الحلال</b> لإعادة بنائها، ووزّعت أركانها على القبائل.</li>
+  <li>عند موضع الحجر الأسود اختلفوا من يرفعه، وكادت تقع مقتلة.</li>
+  <li>ارتضوا التحاكم إلى <b>أول داخل من <mark>باب الصفا</mark></b> ← فكان محمد ﷺ، فقالوا: <q>«هذا محمد الأمين»</q>.</li>
+  <li>بسط <b>رداءً</b>، وأمر كل ممثل قبيلة أن يأخذ بطرفه، ثم وضع الحجر <b>بيديه الكريمتين</b> مكانه ← حقن الدماء.</li>
+  <li>كان ذلك قبل البعثة بـ<mark>5 أعوام</mark>.</li>
+</ul></div>
+
+<h3>7) إرهاصات النبوة (3)</h3>
+<div class="card"><ol>
+  <li>كان يسمع <b>الشجر والحجر يسلّم عليه</b> في الطريق.</li>
+  <li>ناداه <b>ملك</b> وأمره أن <b>يستر عورته</b> عند بناء الكعبة: قال له عمّه <b>العباس</b> ارفع إزارك على عاتقك حتى لا تضرّك الحجارة، ففعل فظهرت عورته، فوقع على وجهه حياءً، فنودي: «أنِ استر عورتك».</li>
+  <li><b>الرؤيا الصادقة</b>: لا يرى رؤيا إلا جاءت مثل <mark>فلق الصبح</mark>.</li>
+</ol></div>
+
+<h3>8) مبعثه ﷺ</h3>
+<div class="card"><ul>
+  <li>عرفته قريش بالصدق والأمانة والحكمة، و<b>بُغّضت إليه الأصنام</b>.</li>
+  <li>كان يختلي في <mark>غار حراء</mark> الليالي ذوات العدد <b>يتحنّث</b> = يُزيل الحِنث (الإثم) عنه مما يراه ويسمعه من الشرك.</li>
+  <li>جاءه الحق في <mark>رمضان</mark> بغار حراء وعمره <mark>40</mark> سنة.</li>
+  <li>جاءه <b>جبريل</b> فقال: اقرأ، قال: <q>«لستُ بقارئ»</q>، فغطّه حتى بلغ منه الجهد — <b>3 مرات</b> — ثم قرأ عليه: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ﴾.</li>
+  <li>رجع إلى خديجة <b>ترجف بوادره</b>: <q>«زمّلوني زمّلوني»</q>، وقال: <q>«لقد خشيت على نفسي (عقلي)»</q>.</li>
+  <li>ثبّتته خديجة: <q>«كلا والله لا يخزيك الله أبدًا</q>، إنك:
+    <ul>
+      <li><b>لتصل الرحم</b></li><li><b>وتحمل الكَلّ</b></li><li><b>وتكسب المعدوم</b></li><li><b>وتَقري الضيف</b></li><li><b>وتعين على نوائب الحق</b>»</li>
+    </ul>
+    وقالت: إني لأرجو أن تكون نبيّ هذه الأمة ← فكانت <mark>أول من صدّقه</mark>.</li>
+  <li>أخذته إلى ابن عمّها <mark>ورقة بن نوفل</mark> (تنصّر يبحث عن الحق وقرأ الكتب) فقال:
+    <ul>
+      <li><q>«هذا الناموس الذي أُنزل على موسى</q>، يا ليتني فيها جَذَع، ليتني أكون حيًّا إذ يُخرجك قومك».</li>
+      <li>قال ﷺ: <q>«أوَمُخرِجيّ هم؟»</q> قال: نعم، لم يأتِ رجل قط بمثل ما جئت به إلا عُودي، وإن يدركني يومك أنصرك نصرًا مؤزّرًا.</li>
+      <li>لكن مات ورقة ولم يشهد تلك الأيام.</li>
+    </ul></li>
+</ul>
+<div class="tip">صفات خديجة الخمسة: «رحم · كلّ · معدوم · ضيف · نوائب».</div>
+</div>
+
+<h3>9) فتور الوحي</h3>
+<div class="card"><ul>
+  <li>مكث <b>أربعين (يومًا)</b> لا يرى الوحي، وقيل أكثر: قيل <b>6 أشهر</b>، وأوصله بعضهم إلى <b>سنة</b>.</li>
+  <li>اغتمّ لذلك شوقًا لما رأى وحلاوة الوحي، وكلما اشتدّ حزنه تبدّى له جبريل: <q>«يا محمد، إنك لرسول الله حقًّا»</q> فيخفّ حزنه.</li>
+  <li>رأى جبريل مرة <b>بين السماء والأرض على كرسي</b> ففَرِق منه (خاف)، فرجع إلى خديجة: <q>«دثّروني دثّروني»</q>.</li>
+  <li>فنزلت: ﴿يَا أَيُّهَا الْمُدَّثِّرُ ۝ قُمْ فَأَنذِرْ ۝ وَرَبَّكَ فَكَبِّرْ ۝ وَثِيَابَكَ فَطَهِّرْ ۝ وَالرُّجْزَ فَاهْجُرْ﴾ ← فشمّر عن ساق التكليف.</li>
+</ul>
+<div class="tip">«زمّلوني» ← بعد اقرأ (أول الوحي) · «دثّروني» ← بعد فتور الوحي (المدثر).</div>
+</div>
+
+<h3>10) السابقون إلى الإسلام</h3>
+<div class="card"><ul>
+  <li>أول من آمن: <mark>خديجة</mark>، وسبق <mark>أبو بكر</mark> الرجال.</li>
+  <li>ثم: <b>علي، عثمان، طلحة، سعد، زيد بن حارثة، عمّار ووالداه، الزبير، ابن عوف، عثمان بن مظعون، أبو عبيدة، الأرقم، أبو سلمة، خالد بن سعيد، سعيد بن زيد وزوجه فاطمة</b>، وطائفة من الصحابة.</li>
+</ul></div>
+
+<h3>11) تصدّي قريش للدعوة</h3>
+<div class="card"><ul>
+  <li>بدأت الدعوة <b>سرًّا</b> في <mark>دار الأرقم بن أبي الأرقم</mark> قرب الكعبة، لمدة <mark>3 سنوات</mark>، ثم أُمر بالجهر.</li>
+  <li>تعرّضت له مكة بزعمائها وسفهائها، وعذّبوا المؤمنين، ونال <b>الضعفاء</b> نصيبًا غليظًا فصبروا وثبتوا.</li>
+  <li><b>بلال بن رباح</b>: أسلم على يد أبي بكر، عذّبه سيده <b>أمية</b> بالسياط على رمال مكة، فاشتراه أبو بكر <b>وأعتقه</b>.</li>
+  <li>عادة الصدّيق: يشتري المعذَّبين ويعتقهم، منهم: <b>حمامة، زِنّيرة، عامر بن فُهيرة، أم عُبيس</b> وغيرهم.</li>
+  <li>قتل <b>أبو جهل</b> <mark>سميّة وزوجها ياسر</mark>.</li>
+  <li>ضربت قريش <b>أبا بكر</b> عند الكعبة حتى لم يُعرف وجهه من قفاه، وعُذّب <b>عبد الله بن مسعود</b>.</li>
+  <li><b>أبو طالب</b> يدفع الأذى، فاوضوه مرارًا أن يُسلّمهم ابن أخيه فيأبى.</li>
+  <li>فاوضوا النبي على ترك الدعوة أو التنازل عن شيء منها ← يقابلهم <b>بالثبات وتلاوة القرآن</b>.</li>
+  <li>حاول أبو جهل قتله <b>بصخرة</b> فعصمه الله، وأهلك الله أكابر المستهزئين بعذاب.</li>
+</ul></div>
+
+<h3>12) الهجرة إلى الحبشة</h3>
+<div class="card"><ul>
+  <li><mark>أول هجرة في الإسلام</mark>. قال ﷺ: <q>«لو خرجتم إلى أرض الحبشة فإن فيها ملكًا لا يُظلم أحد عنده»</q>.</li>
+  <li><b>الهجرة الأولى:</b> <mark>12 رجلًا و5 نساء</mark>، في <b>رجب</b> سنة <mark>5 من البعثة</mark>.</li>
+  <li>شاعت إشاعة بإسلام قريش فرجعوا ← فلقوا أذى أشد.</li>
+  <li><b>الهجرة الثانية:</b> <mark>100</mark> من الصحابة. أرسلت قريش للنجاشي ليسلّمهم ← أسمعه <mark>جعفر</mark> آيات وشرح الإسلام ← <b>أسلم النجاشي</b> وأبى تسليمهم.</li>
+  <li>في تلك السنوات أسلم <b>حمزة</b> ثم <b>عمر</b> فعزّ الإسلام.</li>
+  <li><b>المقاطعة:</b> أجمعت قريش على مقاطعة <b>بني هاشم وبني عبد المطلب</b>: لا بيع ولا زواج ولا كلام ولا مجالسة حتى يسلّموا محمدًا ← كتبوا <mark>صحيفة</mark> وعلّقوها في الكعبة.</li>
+  <li>انحاز بنو هاشم وبنو المطلب إلى <mark>الشِّعب</mark> (مؤمنهم وكافرهم) <b>إلا أبا لهب</b> ← <mark>3 سنوات</mark>.</li>
+  <li>أطلع الله نبيّه أن <b>الأَرَضة أكلت الصحيفة</b> إلا ذكر الله، فوجدوها كذلك ← أنكر بعض أشراف مكة قطع الرحم وأبطلوا الوثيقة.</li>
+</ul></div>
+
+<h3>13) عام الحزن</h3>
+<div class="card"><ul>
+  <li>وفاة عمّه <mark>أبي طالب</mark> وزوجه <mark>خديجة</mark> ← فقد النصير.</li>
+  <li>خرج إلى <b>ثقيف في الطائف</b> يطلب النصرة ← ردّوه أقبح ردّ وسلّطوا عليه سفهاءهم.</li>
+  <li>احتمى بـ<b>حائط (بستان) فيه عنب</b> فناجى ربّه ودعا.</li>
+  <li>جاءه <b>غلام نصراني</b> (عدّاس) بقطف عنب، فذكر النبي اسم الله وأكل، فتعجب الغلام، فلما عرف أنه نبي <b>قبّل رأسه ويديه</b>.</li>
+</ul></div>
+
+<h3>14) إسلام الجن</h3>
+<div class="card"><ul>
+  <li>في طريق العودة من الطائف نزل بمنطقة <mark>نخلة</mark> وصلّى ← مرّ به نفر من الجن فاستمعوا القرآن، <b>فأسلموا ورجعوا إلى قومهم منذرين</b>.</li>
+</ul></div>
+
+<h3>15) الإسراء والمعراج</h3>
+<div class="card"><ul>
+  <li>في العام <mark>العاشر</mark> (من البعثة)، جاءه جبريل ليلًا.</li>
+  <li><b>الإسراء:</b> إلى <mark>بيت المقدس</mark> ← صلّى <b>إمامًا بالأنبياء</b>.</li>
+  <li><b>المعراج:</b> عُرج به إلى السماء، مرّ بالسماوات مستفتحًا ففُتحت له، حتى وصل <mark>سدرة المنتهى</mark>، ورأى من آيات ربه الكبرى.</li>
+  <li>فُرضت <mark>الصلوات الخمس</mark>.</li>
+  <li>كذّبته قريش في خبره.</li>
+</ul></div>
+
+<h3>16) عرض دعوته على القبائل</h3>
+<div class="card"><ul>
+  <li>يعرض دعوته على القبائل في <b>مواسم الحج</b>.</li>
+  <li>عمّه <mark>أبو لهب</mark> يتبعه ويُبغّضه إليهم ويحذّرهم منه، فكانوا يتحامونه وينفضّون عنه.</li>
+</ul></div>
+
+<h3>17) إسلام وفد الخزرج والبيعتان</h3>
+<div class="card"><ul>
+  <li>لقي <mark>6 رجال من الخزرج</mark> فأسلموا (كانوا يعلمون من أحاديث <b>اليهود</b> أنه زمان نبيّ آخر الأمة)، فرجعوا دعاة.</li>
+  <li><b>بيعة العقبة الأولى</b> (العام التالي): <mark>12 رجلًا</mark> ← بيعة <b>لا قتال فيها</b>، سُمّيت <mark>بيعة النساء</mark>.
+    <ul><li>أرسل معهم <b>مصعب بن عمير</b> و<b>عمرو بن أم مكتوم</b> يعلّمانهم القرآن، وأمّهم مصعب في الصلاة، وأسلم على أيديهما كثير.</li></ul></li>
+  <li><b>بيعة العقبة الثانية</b> (العام الذي يليه، موسم الحج): أكثر من <mark>70 رجلًا وامرأتان</mark>، <b>سرًّا في الليل</b> ← بايعوه <b>على القتال</b>، وأن يمنعوه مما يمنعون منه نساءهم.
+    <ul>
+      <li>وثّق البيعة بقوله: <q>«الدمَ الدمَ، الهدمَ الهدمَ، أنا منكم وأنتم مني، أحارب من حاربتم وأسالم من سالمتم»</q>.</li>
+      <li>وعدهم إن وفّوا <mark>بالجنة</mark> ولم يزد.</li>
+    </ul></li>
+</ul>
+<div class="tip">6 ← 12 ← 70+2 · الأولى «بيعة النساء» بلا قتال · الثانية على القتال.</div>
+</div>
+
+<h3>18) الهجرة إلى المدينة</h3>
+<div class="card"><ul>
+  <li>أذن لأصحابه بالهجرة فهاجر معظمهم <b>سرًّا</b>، وكانت قريش قد أجمعت على قتله.</li>
+  <li><b>تدابيره (الأخذ بالأسباب) — 6:</b>
+    <ol>
+      <li>أمر <b>الصدّيق</b> بتأخير هجرته ليكون <b>رفيقه</b>.</li>
+      <li>أخلف <b>عليًّا</b> في مكانه (فراشه) حتى لا تعلم قريش بخروجه.</li>
+      <li>اتخذ <b>دليلًا ماهرًا</b> للطريق.</li>
+      <li>سلك <b>طريقًا غير المعتاد</b>.</li>
+      <li><mark>عامر بن فُهيرة</mark>: يرعى الغنم فيسقيهما من لبنها مساءً و<b>يُضلّل الأثر</b>.</li>
+      <li><mark>أسماء بنت أبي بكر</mark> للطعام، وأخوها <mark>عبد الله</mark> يأتيه <b>بخبر قريش</b>.</li>
+    </ol></li>
+  <li>اشتدت قريش في طلبهما، لكن الله ردّ كيدهم وأعمى أبصارهم.</li>
+</ul></div>
+
+<h3>19) أم معبد</h3>
+<div class="card"><ul>
+  <li>مرّا بخيمة <b>أم معبد</b> وليس عندها إلا <b>شاة أضرّها الجهد</b> (هزيلة) ← مسح النبي ضرعها فامتلأ، فشربا وارتويا، وتركا لها إناءً مملوءًا.</li>
+  <li>لما رجع <b>أبو معبد</b> وصفت له النبي <b>وصفًا صادقًا خلّدته كتب السير</b>.</li>
+</ul></div>
+
+<h3>20) في قُباء</h3>
+<div class="card"><ul>
+  <li>نزل قباء أيامًا وبنى فيها <mark>أول مسجد بُني في الإسلام</mark> (مسجد قباء).</li>
+  <li>في طريقه إلى المدينة أدركته الجمعة في ديار <b>بني سالم</b> ← خطب وصلّى <mark>أول جمعة في الإسلام</mark>، وبُني في موضعها <b>مسجد الجمعة</b>.</li>
+</ul></div>
+
+<h3>21) في المدينة</h3>
+<div class="card"><ul>
+  <li>وصل المدينة <mark>ضحى يوم الاثنين 12 ربيع الأول</mark>، وأهلها ينتظرونه بشوق.</li>
+</ul>
+<div class="tip">يوم الاثنين 12 ربيع الأول: يوم المولد (المشهور) + يوم الوصول للمدينة · وتوفي أيضًا ضحى الاثنين من ربيع الأول.</div>
+</div>
+
+<!-- ================= أحداث السنوات ================= -->
+<h2 id="years">أحداث السنوات الهجرية (1 ← 11)</h2>
+
+<div class="year"><div class="yh">السنة الأولى</div><ul>
+  <li><b>بناء المسجد النبوي:</b> كل أنصاري أراد استضافته وأخذوا بخطام ناقته، فقال: اتركوها <mark>فإنها مأمورة</mark> ← بركت في أرض <b>لغلامين يتيمين</b> فاشتراها وبنى مسجده. وأقام في دار <mark>أبي أيوب الأنصاري</mark>.</li>
+  <li><b>المؤاخاة:</b> بين <b>المهاجرين والأنصار</b> لرصّ بنيان المجتمع ← إيثار لم يعرف التاريخ مثله، وكانوا <b>يتوارثون</b> بهذه الأخوّة في البداية (مقدّمًا على القرابة).</li>
+  <li><b>الوثيقة:</b> سالم اليهود وكتب وثيقة تنظّم العلاقات بين المسلمين، وبين المسلمين والقبائل اليهودية.</li>
+  <li><b>الأذان:</b> شُرع برؤيا رآها الصحابي <mark>عبد الله بن زيد</mark>.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة الثانية</div><ul>
+  <li>فُرض <mark>الصيام والزكاة</mark>، وشُرعت <b>صلاة العيدين وزكاة الفطر</b>.</li>
+  <li><b>تحويل القبلة</b> من بيت المقدس إلى الكعبة، بعد أن صلّوا لبيت المقدس <mark>16 شهرًا</mark>.</li>
+  <li><b>غزوة الأبواء:</b> <mark>أول غزواته</mark>، في <b>صفر</b> سنة 2 هـ، وادع فيها بعض القبائل ورجع <b>بغير حرب</b>.</li>
+  <li><b>السرايا:</b> عددها بين <b>40 و70</b>، أولها <mark>سرية حمزة بن عبد المطلب</mark> في <b>30</b> من المهاجرين إلى <b>سِيف البحر</b>.</li>
+  <li><b>سرية عبد الله بن جحش:</b> فيها <mark>أول غنيمة</mark> و<mark>أول أسيرين</mark> في الإسلام ← قال المشركون: محمد يستحلّ <b>الأشهر الحرم</b>، فغضب النبي وتوقّف في الأسيرين والغنيمة حتى أنزل الله ما يردّ افتراءهم ويبيح الغنيمة والفداء.</li>
+  <li><b>بدر الكبرى:</b>
+    <ul>
+      <li>خرج المسلمون <mark>300</mark> رجل لملاقاة <b>عِير أبي سفيان</b>، فلقوا جيش مكة <mark>1000</mark> مقاتل خرجوا بطرًا واستكبارًا.</li>
+      <li>أشار <mark>الحُباب بن المنذر</mark> على النبي (بالموقع).</li>
+      <li>ألحّ النبي في الدعاء ومناشدة ربه ← قُتل سادات مكة <b>كلهم غير أبي سفيان</b>، وأُلقوا في <mark>بئر القَلِيب</mark>، ورجع المسلمون منتصرين غانمين.</li>
+    </ul></li>
+  <li><b>غزوات بعد بدر:</b> بني سُليم، السَّويق، ذي أَمَر، بُحران، <b>بني قينقاع</b> ← أجلى <mark>يهود بني قينقاع</mark> من المدينة عقابًا على خيانة العهد.</li>
+  <li><b>قتل كعب بن الأشرف:</b> آذى رسول الله كثيرًا وألّب عليه، وأمّه من <b>بني النضير</b> ← أرسل من قتله.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة الثالثة</div><ul>
+  <li><b>غزوة أُحد:</b>
+    <ul>
+      <li>قريش خرجت للثأر لقتلى بدر بـ<mark>3000</mark> مقاتل.</li>
+      <li>خرج المسلمون بعد <b>مشورة الصحابة</b> أن يخرجوا ولا ينتظروهم في المدينة.</li>
+      <li>انسحب <mark>عبد الله بن أُبيّ بن سلول</mark> (زعيم النفاق) بـ<b>ثلث الجيش</b>.</li>
+      <li>انتصر المسلمون أولًا ← ترك <b>الرماة</b> مواقعهم فالتفّ <mark>خالد بن الوليد</mark> (كان في قيادة المشركين) حول <b>جبل الرماة</b> وهجم.</li>
+      <li>أُصيب النبي وأُشيع أنه قُتل، فالتفّ حوله عدد من الصحابة يذبّون عنه.</li>
+      <li>استُشهد <mark>70</mark> منهم <b>حمزة ومصعب</b>.</li>
+    </ul></li>
+  <li><b>غزوة حمراء الأسد:</b> صبيحة اليوم التالي لأحد، أمر أهلَ أحد (وهم مثقلون بالجراح) بطلب العدو حتى بلغوا <b>حمراء الأسد</b>، فعسكروا وأشعلوا <b>نارًا عظيمة</b> إرهابًا للكافرين ثم رجعوا.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة الرابعة</div><ul>
+  <li><b>حادثة الرَّجيع:</b> أرسل <mark>6</mark> من أهل القرآن مع وفد <b>عَضَل والقارة</b> ليعلّموهم الإسلام ← <b>غدروا بهم</b>.</li>
+  <li><b>بئر معونة:</b> غدر أيضًا؛ <b>عامر بن مالك</b> من <b>نجد</b> طلب من يدعوهم، فأرسل <mark>70</mark> من الصحابة فغدروهم وقتلوهم ← ثأر أحد أصحابهم فقتل <b>رجلين من بني كلاب</b> لهما عهد من النبي (لم يكن يعلم) ← فأراد النبي أن يؤدي <b>ديتهما</b>.</li>
+  <li><b>غزوة بني النضير:</b> ذهب إليهم ليعينوه في <b>دية القتيلين</b> ← غدروا وأرادوا قتله، فأوحى الله إليه، فرجع وحاصرهم حتى <mark>أجلاهم عن المدينة</mark>.</li>
+  <li><b>غزوة ذات الرِّقاع:</b> لملاقاة <b>غطفان</b> ← قذف الله الخوف في قلوبهم فتفرّقوا بلا قتال · قيل صلّى فيها <mark>صلاة الخوف</mark>.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة الخامسة</div><ul>
+  <li><b>غزوة الخندق (الأحزاب):</b>
+    <ul>
+      <li>ألّب <b>يهود بني النضير</b> (المُجلَوْن) القبائل ← <mark>10,000</mark> مقاتل بقيادة <b>أبي سفيان</b>.</li>
+      <li>حفر المسلمون <b>الخندق</b> حول المدينة، وبشّرهم النبي أثناء الحفر بـ<b>فتح الشام والعراق</b>.</li>
+      <li>حاصروا المدينة، واشتدّ الكرب حين <b>نقضت بنو قريظة العهد</b>.</li>
+      <li>فرّج الله بـ<mark>نُعيم بن مسعود</mark> الذي أوقع الفتنة بين قريظة والأحزاب، ثم أرسل الله <b>ريحًا</b> قلعت خيامهم وكفأت قدورهم فرجعوا منهزمين.</li>
+    </ul></li>
+  <li><b>غزوة بني قريظة:</b> حاصرهم المسلمون حتى نزلوا على حكم <mark>سعد بن معاذ</mark> (حليفهم قبل الإسلام، رجوا شفاعته) ← حكم: <b>تُقتل رجالهم وتُسبى نساؤهم وذراريهم</b>.</li>
+  <li><b>غزوة بني المصطلق:</b> تجمّعوا لقتال المسلمين، فقتل منهم وأسر، ومن السبي <b>جويرية بنت ملكهم</b> ← اشتراها وأعتقها وتزوّجها ← أعتق الصحابة أسراهم لمصاهرة النبي (نحو <mark>80 بيتًا</mark>).</li>
+  <li><b>حادثة الإفك:</b>
+    <ul>
+      <li>في العودة من بني المصطلق تخلّفت <b>عائشة</b> لحاجة، فسار الجيش دونها، فجلست مكانها.</li>
+      <li>كان النبي قد خلّف وراء الجيش <mark>صفوان بن المعطّل</mark>، فعرفها فاسترجع، وأناخ بعيره وتنحّى حتى ركبت.</li>
+      <li>رآهما <b>عبد الله بن أُبيّ بن سلول</b> فقال قولة شنيعة، وتبعه المنافقون وضعاف الإيمان.</li>
+      <li>بكت عائشة حتى «فلق البكاء كبدها» ← أنزل الله <b>براءتها قرآنًا</b> يُتلى، ونزلت آيات <mark>سورة النور</mark>.</li>
+    </ul></li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة السادسة</div><ul>
+  <li><b>بيعة الرضوان وصلح الحديبية:</b>
+    <ul>
+      <li>خرجوا <b>معتمرين</b> فمنعتهم قريش ← أرسل <mark>عثمان</mark> ليفاوضهم فاحتجزوه وأشاعوا قتله.</li>
+      <li>بايع المسلمون <b>على القتال تحت الشجرة</b> ← <mark>بيعة الرضوان</mark>.</li>
+      <li>أطلقت قريش عثمان، وأرسلت مفاوضها <mark>سُهيل بن عمرو</mark> فعقد <mark>صلح الحديبية</mark>.</li>
+      <li><b>بنود الصلح:</b>
+        <ol>
+          <li>يرجع المسلمون هذا العام ويعتمرون العام القادم.</li>
+          <li>وقف القتال <mark>10 سنين</mark>.</li>
+          <li>من أتى المشركين من المسلمين بغير إذن أهله ← يبقى عندهم.</li>
+          <li>من أتى المسلمين من المشركين بغير إذن أهله ← يُرَدّ.</li>
+          <li>من شاء من القبائل دخل في حلف النبي أو حلف قريش.</li>
+        </ol></li>
+      <li>حزن الصحابة وغضبوا، فطيّب الله خواطرهم في الطريق وبشّرهم أنه <b>فتح مبين</b>.</li>
+    </ul></li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة السابعة</div><ul>
+  <li><b>فتح خيبر:</b> فتح الله حصون اليهود <b>حصنًا حصنًا</b>، ووزّع الغنائم، وصالح بعض أهلها على <mark>نصف الثمر</mark>، ثم فتح ما حولها: <b>فدك وتيماء</b>.</li>
+  <li><b>الشاة المسمومة:</b> أهدت <mark>زينب بنت الحارث</mark> اليهودية شاة مسمومة ← انتهش من <b>ذراعها</b> فأخبره الذراع أنه مسموم فترك الأكل ← أقرّت وقالت: «إن كنتَ نبيًّا لم يضرّك، وإن كنتَ غيره استرحنا منك» ← مات صحابي أكل منها، فقتلها النبي به <b>قصاصًا</b>.</li>
+  <li><b>عمرة القضاء:</b> اعتمر بأصحابه، وخرج المشركون إلى الجبال <mark>3 أيام</mark>.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة الثامنة</div><ul>
+  <li><b>غزوة مؤتة:</b>
+    <ul>
+      <li>جيش إلى <b>الروم في الشام</b> بقيادة <mark>زيد بن حارثة</mark> ← خرج لهم الروم بـ<mark>100,000</mark> فارس.</li>
+      <li>تتابع على الراية: <b>زيد ← جعفر ← عبد الله بن رواحة</b> (استشهدوا) ← ثم <mark>خالد</mark> ففتح الله عليه <b>بالكرّ والفرّ والحيلة</b>.</li>
+    </ul></li>
+  <li><b>فتح مكة:</b>
+    <ul>
+      <li>السبب: <b>نقض العهد</b> — <b>بنو بكر</b> (حلف قريش) اعتدوا على <b>خزاعة</b> (حلف المسلمين).</li>
+      <li>أسرع أبو سفيان ليتبرّأ ويُبقي العهد، فأبى النبي.</li>
+      <li>خرج بجيش <mark>8,000</mark> رجل ← لما استعرض أبو سفيان الجيش <b>أسلم</b> (وكان خالد قد سبقه للإسلام).</li>
+      <li>الفتح في <mark>رمضان سنة 8 هـ</mark> ← دخل مكة <b>مطأطئًا رأسه تواضعًا</b>، وهدم الأصنام حول الكعبة، ودخل الناس في دين الله أفواجًا.</li>
+    </ul></li>
+  <li><b>غزوة حنين (هوازن):</b>
+    <ul>
+      <li>بقيادة <mark>مالك بن عوف</mark> ومعهم <b>ثقيف</b> ← أخرجوا نساءهم وأطفالهم وأنعامهم حتى لا يفرّوا، وكمنوا في الجبال.</li>
+      <li>لما توسّط المسلمون الوادي باغتوهم فتفرّق الجيش.</li>
+      <li>نادى <mark>العباس</mark>: «يا معشر الأنصار، يا أصحاب الشجرة، يا أصحاب سورة البقرة» ← فاجتمعوا وكرّوا وهزموهم.</li>
+      <li>تحصّن مالك بن عوف مع ثقيف في <b>حصن الطائف</b> ← حاصرهم ليالي ثم تركهم ← جاءت هوازن مسلمة.</li>
+    </ul></li>
+  <li><b>عتاب الأنصار:</b> وجدوا في أنفسهم لما أعطى الغنائم لأهل مكة و<b>المؤلفة قلوبهم</b>، وظنّوا أنه سيقيم بمكة ← خطب فيهم وطيّب خاطرهم: <q>«المحيا محياكم، والممات مماتكم»</q>.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة التاسعة</div><ul>
+  <li><b>غزوة تبوك:</b> غزا <b>الروم</b>، وندب الناس للخروج، <mark>جهّز عثمان الجيش</mark> من ماله، وتخلّف المنافقون ← <b>لم يقع قتال</b>، وصالح بعض القبائل ورجع.</li>
+  <li><b>مسجد الضِّرار:</b> بناه <b>المنافقون</b> طرف المدينة غطاءً لمؤامراتهم ← نهى الله عن القيام فيه، فـ<b>هدمه النبي وحرّقه</b>.</li>
+  <li><b>حجّة أبي بكر:</b> أمّره النبي على الحج، وألحق به <b>عليًّا</b> ليقرأ <mark>سورة التوبة</mark> إعلانًا بترك العهود ومنع المشركين من الحج بعد عامهم.</li>
+  <li><mark>عام الوفود</mark>: دخلت القبائل في دين الله أفواجًا، ودانت الجزيرة بالإسلام.</li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة العاشرة</div><ul>
+  <li><b>حجة الوداع:</b> خطب <b>يوم عرفة</b> (خطبة الوداع) وركّز فيها أسس الإسلام: <b>العقيدة والتصوّر والتشريع</b>. عدد المسلمين يومئذ <mark>30,000</mark> وقيل <b>40,000</b>.</li>
+  <li><b>الردة وادّعاء النبوة:</b>
+    <ul>
+      <li>ارتدّت بعض القبائل في <b>اليمن</b>، وادّعى <mark>الأسود العنسي</mark> النبوة ← قتله <b>فيروز الديلمي</b>.</li>
+      <li>ادّعى <mark>مسيلمة</mark> النبوة، وارتدّت <b>بنو حنيفة</b>.</li>
+    </ul></li>
+</ul></div>
+
+<div class="year"><div class="yh">السنة الحادية عشرة — وفاته ﷺ</div><ul>
+  <li>بدأه الوجع بعد حجته في بيت <mark>ميمونة</mark>، وكان من أثر <b>السمّ</b> في ذراع الشاة.</li>
+  <li>تمرّض في بيت <mark>عائشة</mark>، ومكث في وجعه <mark>12 يومًا</mark>.</li>
+  <li>أمر <b>أبا بكر أن يصلّي بالناس</b>، وصلّى خلفه جالسًا.</li>
+  <li>قُبض <b>ضحى الاثنين من ربيع الأول</b>، وعمره <mark>63 عامًا</mark>.</li>
+</ul></div>
+
+<!-- ================= الباب الرابع ================= -->
+<h2 id="b4">الباب الرابع: معجزاته وخصائصه</h2>
+
+<h3>أولًا: معجزاته</h3>
+<div class="card"><ol>
+  <li><b>القرآن الكريم</b> ← ﴿قُل لَّئِنِ اجْتَمَعَتِ الْإِنسُ وَالْجِنُّ عَلَىٰ أَن يَأْتُوا بِمِثْلِ هَٰذَا الْقُرْآنِ لَا يَأْتُونَ بِمِثْلِهِ وَلَوْ كَانَ بَعْضُهُمْ لِبَعْضٍ ظَهِيرًا﴾.</li>
+  <li><b>انشقاق القمر</b> (ابن مسعود): <q>«انشقّ القمر على عهد رسول الله ﷺ فرقتين: فرقة فوق الجبل وفرقة دونه، فقال: اشهدوا»</q> · وعنه: <q>«لقد رأيت جبل حراء من بين فلقتي القمر»</q>.</li>
+  <li><b>الإسراء والمعراج</b> ← ﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا ۚ إِنَّهُ هُوَ السَّمِيعُ الْبَصِيرُ﴾.</li>
+  <li><b>حنين الجذع</b> (جابر): المسجد مسقوف على جذوع نخل، وكان يخطب عند جذع، فلما صُنع له <b>المنبر</b> سمعوا للجذع صوتًا <b>كصوت العِشار</b> (النوق الحوامل)، حتى وضع النبي يده عليه <b>فسكن</b>.</li>
+  <li><b>نبع الماء بين أصابعه</b> (غير مرة) — جابر يوم <mark>الحديبية</mark>: عطش الناس وبين يديه <b>رَكْوة</b> (إناء من جلد) فتوضأ، فجَهَش الناس (أسرعوا) نحوه، فوضع يده فيها فجعل الماء <b>يفور بين أصابعه كأمثال العيون</b> فشربوا وتوضؤوا · كم كنتم؟ قال: <q>«لو كنا مئة ألف لكفانا، كنا <mark>خمس عشرة مئة</mark>» (1500)</q>.</li>
+  <li><b>تسبيح الطعام</b> (ابن مسعود): <q>«لقد كنا نسمع تسبيح الطعام وهو يؤكل»</q>.</li>
+  <li><b>تسليم الشجر والحجر عليه</b> (علي): خرجنا في نواحي مكة <q>«فما استقبله جبل ولا شجر إلا وهو يقول: السلام عليك يا رسول الله»</q>.</li>
+  <li><b>شهادة الذئب</b> (أبو سعيد الخدري):
+    <ul>
+      <li>عدا الذئب على شاة، فانتزعها الراعي، فأقعى الذئب على ذنبه وقال: <q>«ألا تتقي الله؟ تنزع مني رزقًا ساقه الله إليّ»</q>.</li>
+      <li>تعجّب الراعي، فقال الذئب: <q>«ألا أخبرك بأعجب من ذلك؟ محمد ﷺ بيثرب يخبر الناس بأنباء ما قد سبق»</q>.</li>
+      <li>أخبر الراعي النبي، فنودي «الصلاة جامعة»، وقال ﷺ: <q>«صدق، والذي نفس محمد بيده لا تقوم الساعة حتى تكلّم السباعُ الإنسَ، ويكلّم الرجلَ عَذَبةُ سوطه وشِراكُ نعله، ويخبره فخذه بما أحدث أهله بعده»</q>.</li>
+    </ul></li>
+  <li><b>شكوى البعير</b>: رأى النبي فحنّ وذرفت عيناه، فمسح <b>سَراته وذِفراه</b> (ظهره وأذنيه) فسكن ← قال لصاحبه (فتى من الأنصار): <q>«أما تتقي الله في هذه البهيمة التي ملّكك الله إياها؟ إنه شكا إليّ أنك تُجيعه وتُدئبه»</q> (تتعبه).</li>
+  <li><b>تفل في عين عليّ يوم خيبر</b> وكانت رمداء فبرئت (سلمة): <q>«فبرئ كأن لم يكن به وجع»</q>.</li>
+  <li><b>سمّى مصارع أهل بدر قبل الغزوة</b> (عمر): كان يقول: «هذا مصرع فلان غدًا إن شاء الله» ← <q>«فوالذي بعثه بالحق ما أخطؤوا الحدود التي حدّ رسول الله»</q>.</li>
+  <li><b>إخباره بقتل كسرى</b> قبل أن يأتيه الخبر (أبو بكرة): قال لرجل من فارس: <q>«إن ربي قد قتل ربَّك»</q> يعني كسرى.</li>
+  <li>وغيرها كثير.</li>
+</ol>
+<div class="tip">المعجزات بالراوي: القمر → ابن مسعود · الجذع → جابر · الماء (الحديبية) → جابر · تسبيح الطعام → ابن مسعود · سلام الشجر → علي · الذئب → أبو سعيد · عين علي → سلمة · مصارع بدر → عمر · كسرى → أبو بكرة.</div>
+</div>
+
+<h3>ثانيًا: خصائصه — في <mark>4 أوجه</mark></h3>
+<div class="card">
+<h4>1) أمور وجبت عليه ولم تجب على أمته</h4>
+<ul><li><b>الوتر</b>، أو <b>قيام الليل والتهجّد</b> (وقيل خُفّف عنه في التهجّد والقيام).</li></ul>
+
+<h4>2) أمور حُرّمت عليه ولم تحرم على أمته</h4>
+<ul>
+  <li>الإشارة <b>بعينه</b> لأمر أو نهي أو قتل (خائنة الأعين).</li>
+  <li>أن ينزع <b>لَأْمة الحرب</b> بعد لبسها قبل أن يلقى العدو.</li>
+  <li>أخذ <b>الصدقات</b>.</li>
+  <li>قول <b>الشعر</b> و<b>الكتابة</b>.</li>
+</ul>
+
+<h4>3) أمور أُبيحت له ونُهيت عنها أمته</h4>
+<ul>
+  <li><b>الوصال في الصوم</b>.</li>
+  <li><b>القتال في مكة</b> ساعة من نهار يوم الفتح (وهي البلد الحرام).</li>
+  <li><b>لا ينقض النوم وضوءه</b> ولو مضطجعًا.</li>
+  <li><b>نكاح فوق الأربع</b> من النساء.</li>
+</ul>
+
+<h4>4) خصائص أخرى متفرقة</h4>
+<ul>
+  <li><b>خير الخلائق</b> وخير البشر، <b>خاتم الأنبياء والمرسلين</b>، <b>سيد ولد آدم</b>، أُرسل <b>للناس كافة</b>.</li>
+  <li>زوجاته <b>أمهات المؤمنين</b>: يحرمن على المؤمنين أبدًا، ويجب لهن الاحترام والبر، ولا تحرم بناتهن بحرمتهن، ولا تباح الخلوة بهن.</li>
+  <li>أُنزل عليه <b>القرآن</b>: المعجز، خاتم الشرائع، مصون من التبديل والتحريف، وأوتي <b>جوامع الكلم</b>.</li>
+  <li>جُعلت له ولأمته <b>الأرض مسجدًا وطهورًا</b>.</li>
+  <li><b>نُصر بالرعب</b> مسيرة <mark>شهر</mark> قبل اللقاء.</li>
+  <li>خُصّ بـ<b>الشفاعة العظمى</b> للأمم، والشفاعة لأمته · <b>أول من يقوم للشفاعة</b> · <b>أول من يقرع باب الجنة</b> · أُعطي <b>المقام المحمود</b> · <b>أول من تنشق عنه الأرض</b>.</li>
+  <li><b>تنام عينه ولا ينام قلبه</b>، ويرى من وراءه كما يرى من أمامه.</li>
+  <li>بوله ودمه منفيّ عنهما الخبث، بل فيهما البركة لآخذهما.</li>
+  <li>من رآه في المنام على هيئته وصفته فقد رآه حقًا؛ فالشيطان لا يتمثّل في صورته.</li>
+</ul>
+<div class="tip">الأوجه الأربعة: «واجب عليه · حرام عليه · مباح له · خصائص عامة» — مثال لكل واحد: الوتر · الصدقة · الوصال · الشفاعة العظمى.</div>
+</div>
+
+<!-- ================= مراجعة ================= -->
+<h2 id="review">مراجعة سريعة: الأرقام المهمة</h2>
+<table>
+  <tr><th>الرقم</th><th>المعلومة</th></tr>
+  <tr><td>4</td><td>أبواب المقرر · سنوات في بني سعد · أوجه الخصائص · سنة وفاة زينب بنت خزيمة</td></tr>
+  <tr><td>6</td><td>عمره عند وفاة أمّه · رجال الخزرج الأوائل · نفر الرجيع · أشهر بين وفاته ووفاة فاطمة</td></tr>
+  <tr><td>8</td><td>عمره عند وفاة جده عبد المطلب · أسماؤه (غير محمد) · جيش فتح مكة 8000</td></tr>
+  <tr><td>11</td><td>عدد زوجاته</td></tr>
+  <tr><td>12</td><td>عمره في رحلة الشام الأولى · ربيع الأول (المولد والوصول للمدينة) · رجال العقبة الأولى · رجال الحبشة الأولى · أيام مرضه</td></tr>
+  <tr><td>3 / 7</td><td>أبناء ذكور 3 · بنات 4 = 7 أولاد</td></tr>
+  <tr><td>16</td><td>شهرًا صلّوا فيها لبيت المقدس</td></tr>
+  <tr><td>18</td><td>عمر عائشة عند وفاته</td></tr>
+  <tr><td>20</td><td>بَكْرة مهر خديجة</td></tr>
+  <tr><td>25 / 40</td><td>عمره وعمر خديجة عند الزواج</td></tr>
+  <tr><td>40</td><td>عمره عند البعثة · مدة فتور الوحي (يومًا)</td></tr>
+  <tr><td>5</td><td>سنوات قبل البعثة: تحكيم الحجر · سنة الهجرة للحبشة (5 من البعثة) · نساء الحبشة الأولى</td></tr>
+  <tr><td>3 سنوات</td><td>الدعوة السرية · حصار الشعب</td></tr>
+  <tr><td>10 (بعثة)</td><td>الإسراء والمعراج</td></tr>
+  <tr><td>58 هـ</td><td>وفاة عائشة</td></tr>
+  <tr><td>63</td><td>عمره عند الوفاة</td></tr>
+  <tr><td>70</td><td>رجال العقبة الثانية (+امرأتان) · شهداء أحد · شهداء بئر معونة</td></tr>
+  <tr><td>80</td><td>بيتًا أُعتقوا من بني المصطلق</td></tr>
+  <tr><td>100</td><td>مهاجرو الحبشة الثانية</td></tr>
+  <tr><td>300 / 1000</td><td>المسلمون / المشركون في بدر</td></tr>
+  <tr><td>400</td><td>دينار مهر أم حبيبة (أمهرها النجاشي)</td></tr>
+  <tr><td>1500</td><td>أهل الحديبية (معجزة الماء)</td></tr>
+  <tr><td>3000</td><td>جيش قريش في أحد</td></tr>
+  <tr><td>10,000</td><td>الأحزاب في الخندق · 10 سنين وقف القتال في الحديبية</td></tr>
+  <tr><td>30,000 / 40,000</td><td>المسلمون في حجة الوداع</td></tr>
+  <tr><td>100,000</td><td>جيش الروم في مؤتة</td></tr>
+</table>
+
+<h3>«أوائل» يُسأل عنها</h3>
+<div class="card"><ul>
+  <li>أول من آمن: <b>خديجة</b> · من الرجال: <b>أبو بكر</b></li>
+  <li>أول هجرة: <b>الحبشة</b></li>
+  <li>أول مسجد: <b>قباء</b> · أول جمعة: <b>بني سالم</b> (مسجد الجمعة)</li>
+  <li>أول غزوة: <b>الأبواء</b> · أول سرية: <b>حمزة</b></li>
+  <li>أول غنيمة وأول أسيرين: <b>سرية عبد الله بن جحش</b></li>
+  <li>أول زوجاته وفاة: <b>خديجة</b> · ثانيهن: <b>زينب بنت خزيمة</b> · آخرهن: <b>أم سلمة</b></li>
+  <li>البكر الوحيدة: <b>عائشة</b></li>
+  <li>أول من يقرع باب الجنة وأول من تنشق عنه الأرض: <b>النبي ﷺ</b></li>
+</ul></div>
+
+<p class="note" style="text-align:center;margin-top:30px">على نبيّنا أزكى الصلاة وأتمّ التسليم · بالتوفيق في الاختبار 🌿</p>
+<p style="text-align:center"><span class="credit">إعداد: إبراهيم أحمد</span></p>
+</div>
+  <button class="btn gold" id="doneNotes">خلّصت المذكرة؟ ادخل الاختبار 🚀</button>
+</section>
+
+<!-- ========== HOME / LEVELS ========== -->
+<section class="screen" id="s-home">
+  <div class="topbar">
+    <div class="hi" id="hello"></div>
+    <div class="pill" id="starsPill">⭐ 0</div>
+  </div>
+  <div class="card" style="margin-top:4px">
+    <div style="display:flex;justify-content:space-between"><b>تقدّمك</b><span class="note" id="progTxt"></span></div>
+    <div class="progress"><i id="progBar"></i></div>
+  </div>
+  <div class="levels" id="levels"></div>
+  <button class="btn gold" id="certBtn" style="display:none">🎓 استلم شهادتك</button>
+  <button class="btn ghost" id="notesBtn">📘 المذكرة (الملخص)</button>
+  <div class="row">
+    <button class="btn ghost" id="introBtn">النبذة</button>
+    <button class="btn ghost" id="resetBtn">مسح التقدّم</button>
+  </div>
+  <div class="foot">إعداد: <b>إبراهيم أحمد</b></div>
+</section>
+
+<!-- ========== QUIZ ========== -->
+<section class="screen" id="s-quiz">
+  <div class="qhead">
+    <div>
+      <div class="hi" id="qLvl" style="font-weight:800;color:var(--accent)"></div>
+      <div class="note" id="qNum"></div>
+    </div>
+    <div class="pill" id="qTotal">⏱️ 0:00</div>
+    <div class="timer">
+      <svg width="54" height="54"><circle cx="27" cy="27" r="23" stroke="#e4e0d5" stroke-width="5" fill="none"/>
+        <circle id="tArc" cx="27" cy="27" r="23" stroke="#0f6e5c" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg>
+      <span id="tNum">30</span>
+    </div>
+  </div>
+  <div class="progress"><i id="qBar"></i></div>
+  <div class="qtype" id="qType"></div>
+  <div class="qtext" id="qText"></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn" id="nextBtn" style="display:none">التالي ←</button>
+  <button class="btn ghost" id="quitBtn">خروج من المستوى</button>
+</section>
+
+<!-- ========== RESULT ========== -->
+<section class="screen" id="s-result">
+  <div class="card center">
+    <div class="big" id="rEmoji"></div>
+    <p class="score" id="rScore"></p>
+    <div id="rStars" style="font-size:30px"></div>
+    <p id="rMsg" style="margin:6px 0 0;font-weight:700"></p>
+    <div class="stats">
+      <div><b id="rCorrect"></b><small>إجابات صح</small></div>
+      <div><b id="rWrong"></b><small>إجابات غلط</small></div>
+      <div><b id="rTime"></b><small>الوقت</small></div>
+    </div>
+  </div>
+  <div class="card" id="rReviewCard">
+    <h2>راجع غلطاتك</h2>
+    <div class="review" id="rReview"></div>
+  </div>
+  <button class="btn" id="rNext">المستوى التالي ←</button>
+  <button class="btn ghost" id="rRetry">إعادة المستوى</button>
+  <button class="btn ghost" id="rHome">المستويات</button>
+</section>
+
+<!-- ========== CERTIFICATE ========== -->
+<section class="screen" id="s-cert">
+  <div class="hero" style="padding:18px">
+    <div class="logo">🎓</div>
+    <h1 style="font-size:22px">مبروك! خلّصت كل الاختبارات</h1>
+    <p>دي شهادتك الإلكترونية</p>
+  </div>
+  <canvas id="cv" width="1600" height="1130"></canvas>
+  <button class="btn gold" id="dlBtn">⬇️ تحميل الشهادة (صورة)</button>
+  <button class="btn ghost" id="certHome">رجوع للمستويات</button>
+  <div class="foot">إعداد: <b>إبراهيم أحمد</b></div>
+</section>
+
+</div>
+
+<script>
+/* ===================== بنك الأسئلة =====================
+   اختيار من متعدد: [السؤال, الإجابة الصحيحة, خطأ, خطأ, خطأ, الشرح]
+   صح وخطأ:        [السؤال, true/false, الشرح]
+*/
+const LEVELS = [
+{ t:"الاسم والنسب والأبناء", ic:"🌱", d:"الباب الأول: الاسم، النسب، الأبناء، المقتنيات", q:[
+ ["ما كُنية النبي ﷺ؟","أبو القاسم","أبو إبراهيم","أبو عبد الله","أبو الطيّب","يُكنّى بابنه القاسم."],
+ ["أيّ مما يلي من أسماء النبي ﷺ المذكورة في المقرر؟","المُقفّي","المُنذِر","الهادي","الفاتح","من أسمائه: أحمد، الماحي، العاقب، الحاشر، المقفّي، نبي الملحمة، نبي المرحمة، نبي التوبة."],
+ ["«نبيّ الملحمة، ونبيّ المرحمة، ونبيّ التوبة» من أسماء النبي ﷺ.",true,"صح، وهي من أسمائه المذكورة."],
+ ["جدّ النبي ﷺ (والد أبيه) هو:","عبد المطّلب","هاشم","عبد مناف","قُصيّ","محمد بن عبد الله بن عبد المطلب بن هاشم."],
+ ["عبد المطّلب هو ابن:","هاشم","عبد مناف","قُصيّ","كِلاب","عبد المطلب بن هاشم بن عبد مناف."],
+ ["قُصيّ هو ابن:","كِلاب","مُرّة","كعب","لؤيّ","…بن قصيّ بن كلاب بن مرّة بن كعب بن لؤيّ."],
+ ["النسب الشريف متّفق عليه إلى:","عدنان","مُضَر","نِزار","فِهر","النسب بعد عدنان مختلف فيه."],
+ ["المتّفق عليه فيما بعد عدنان أنّ النبي ﷺ من ولد:","إسماعيل بن إبراهيم","إسحاق بن إبراهيم","يعقوب بن إسحاق","هود عليه السلام","كونه من ولد إسماعيل بن إبراهيم متّفق عليه."],
+ ["أمّ النبي ﷺ هي:","آمنة بنت وهب","حليمة السعدية","بَرَكة أم أيمن","ثُويبة","آمنة بنت وهب بن عبد مناف بن زهرة بن كلاب."],
+ ["تلتقي أمّ النبي ﷺ معه في النسب عند:","كِلاب","قُصيّ","هاشم","عبد مناف","آمنة بنت وهب بن عبد مناف بن زُهرة بن كلاب."],
+ ["عدد أبناء النبي ﷺ الذكور:","3","2","4","1","القاسم، وعبد الله، وإبراهيم."],
+ ["من أبناء النبي ﷺ الذي يقال له «الطيّب الطاهر»؟","عبد الله","القاسم","إبراهيم","لا أحد","عبد الله، ويقال له الطيب الطاهر."],
+ ["لماذا قيل لعبد الله ابن النبي ﷺ «الطيّب الطاهر»؟","لأنه وُلد في الإسلام","لأنه أكبر أولاده","لأنه مات صغيرًا","لأنه من مارية","لأنه وُلد في الإسلام (بعد البعثة)."],
+ ["إبراهيم ابن النبي ﷺ أمّه:","مارية القبطية","خديجة","صفيّة","جويرية","إبراهيم من مارية القبطية."],
+ ["بنات النبي ﷺ هنّ:","زينب، رقيّة، أم كلثوم، فاطمة","زينب، رقيّة، حفصة، فاطمة","رقيّة، أم كلثوم، أسماء، فاطمة","زينب، فاطمة، أم سلمة، رقيّة","البنات أربع: زينب، رقية، أم كلثوم، فاطمة الزهراء."],
+ ["مَن مِن أولاد النبي ﷺ مات بعده؟","فاطمة","زينب","رقيّة","أم كلثوم","كل ولده مات قبله إلا فاطمة."],
+ ["لحقت فاطمة رضي الله عنها بالنبي ﷺ بعد وفاته بـ (على المشهور):","6 أشهر","سنة","3 أشهر","شهر","بستة أشهر على ما اشتهر."],
+ ["«القصواء» اسم:","ناقة للنبي ﷺ","فرس للنبي ﷺ","بغلة للنبي ﷺ","سيف للنبي ﷺ","من نوقه: القصواء، العضباء، الشهباء…"],
+ ["«دُلدُل» اسم:","بغلة للنبي ﷺ","ناقة للنبي ﷺ","قدح للنبي ﷺ","درع للنبي ﷺ","من بغاله: دلدل، فضّة، الأيلية."],
+ ["«سَكْب» و«لِزاز» من:","أفراس النبي ﷺ","بغال النبي ﷺ","أقداح النبي ﷺ","سيوف النبي ﷺ","من أفراسه: سكب، لزاز، ظرب، سبحة."],
+ ["«الريّان» و«المُغيث» و«الصادرة» من:","أقداح النبي ﷺ وآنيته","نوق النبي ﷺ","أفراس النبي ﷺ","دروع النبي ﷺ","من أسماء أقداحه وآنيته."],
+ ["كان النبي ﷺ يُسمّي سلاحه (سيوفه ودروعه وغيرها).",true,"صح: «وكان يسميها عليه الصلاة والسلام»."]
+]},
+{ t:"أمهات المؤمنين", ic:"🌸", d:"الباب الأول: زوجاته الإحدى عشرة", q:[
+ ["عدد زوجات النبي ﷺ على الصحيح:","11","9","13","12","إحدى عشرة امرأة على الصحيح."],
+ ["أول زوجات النبي ﷺ:","خديجة بنت خويلد","سودة بنت زمعة","عائشة بنت أبي بكر","حفصة بنت عمر","تزوّج خديجة قبل البعثة."],
+ ["تزوّج النبي ﷺ خديجة وعمره:","25 سنة","40 سنة","20 سنة","30 سنة","وهو ابن خمس وعشرين."],
+ ["كم كان عمر خديجة لما تزوّجها النبي ﷺ؟","40","25","35","30","كانت ثيّبًا ذات أربعين."],
+ ["أصدق النبي ﷺ خديجة:","20 بَكْرة","400 دينار","100 ناقة","500 درهم","أصدقها عشرين بكرة."],
+ ["تزوّج النبي ﷺ امرأة أخرى في حياة خديجة.",false,"خطأ: لم يتزوّج في حياتها بسواها لجلالها وعِظم محلّها عنده."],
+ ["مَن التي وهبت يومها لعائشة لمّا كبرت؟","سودة بنت زمعة","حفصة بنت عمر","أم سلمة","ميمونة","سودة، لما تقدّم بها السن."],
+ ["سودة رضي الله عنها عُمّرت حتى أواخر خلافة:","عمر بن الخطاب","أبي بكر","عثمان","عليّ","عُمّرت حتى أواخر خلافة عمر."],
+ ["لم يتزوّج النبي ﷺ بِكرًا غير:","عائشة","حفصة","زينب بنت جحش","صفيّة","عائشة هي البكر الوحيدة."],
+ ["كم كان عمر عائشة حين توفّي النبي ﷺ؟","18","16","20","22","توفّي عنها وهي ابنة ثمانية عشر عامًا."],
+ ["توفّيت عائشة رضي الله عنها عام:","58 هـ","50 هـ","63 هـ","40 هـ","عام 58 للهجرة ودُفنت بالبقيع."],
+ ["عُرفت بـ«الصوّامة القوّامة»:","حفصة بنت عمر","عائشة","زينب بنت خزيمة","سودة","حفصة."],
+ ["اسم أم سلمة رضي الله عنها:","هند بنت أبي أميّة","رملة بنت أبي سفيان","برّة بنت الحارث","فاطمة بنت أسد","أم سلمة: هند بنت أبي أمية."],
+ ["آخر أزواج النبي ﷺ وفاةً:","أم سلمة","عائشة","سودة","ميمونة","كانت أم سلمة آخر أزواجه وفاةً."],
+ ["كانت تفاخر بأن الله زوّجها من فوق سبع سماوات:","زينب بنت جحش","زينب بنت خزيمة","عائشة","جويرية","زينب بنت جحش."],
+ ["زينب بنت جحش بالنسبة للنبي ﷺ:","ابنة عمّته","ابنة عمّه","ابنة خالته","ابنة خاله","ابنة عمّة النبي ﷺ."],
+ ["زواج النبي ﷺ من زينب بنت جحش كان لإبطال حكم:","التبنّي","الظِّهار","الإيلاء","الرِّق","كانت زوجة زيد بن حارثة متبنّاه، فأُبطل حكم التبنّي."],
+ ["تُكنّى «أمّ المساكين»:","زينب بنت خزيمة","زينب بنت جحش","خديجة","أم حبيبة","لكثرة إطعامها المساكين."],
+ ["ثاني زوجات النبي ﷺ وفاةً بعد خديجة:","زينب بنت خزيمة","سودة","حفصة","زينب بنت جحش","توفّيت في حياته سنة 4 هـ."],
+ ["جويرية بنت الحارث من:","بني المصطلق","بني النضير","بني قريظة","بني مخزوم","سُبيت في غزوة بني المصطلق فاشتراها وأعتقها وتزوّجها."],
+ ["صفيّة بنت حُيَيّ اصطفاها النبي ﷺ من غنائم:","خيبر","بدر","حنين","بني قريظة","من غنائم خيبر فأعتقها وبنى بها."],
+ ["أم حبيبة اسمها:","رملة بنت أبي سفيان","هند بنت أبي أمية","برّة بنت الحارث","زينب بنت أبي سفيان","رملة بنت أبي سفيان."],
+ ["أين تزوّج النبي ﷺ أم حبيبة؟","بالحبشة","بمكة","بالمدينة","بخيبر","تزوّجها بالحبشة بعد أن تنصّر زوجها."],
+ ["أمهر النجاشيُّ أمَّ حبيبة عن رسول الله ﷺ:","400 دينار","20 بكرة","1000 دينار","100 دينار","أربعمئة دينار."],
+ ["وكّلت أم حبيبة في زواجها الصحابيَّ:","خالد بن سعيد بن العاص","جعفر بن أبي طالب","عثمان بن عفان","عمرو بن العاص","خالد بن سعيد بن العاص."],
+ ["الصحيح في عقد النبي ﷺ على ميمونة أنه كان:","حلالًا (غير مُحرِم)","مُحرِمًا","في رمضان","بعد الفتح","الصحيح أنه كان حلالًا لما روى مسلم من حديث ميمونة."]
+]},
+{ t:"صفاته الخَلْقية", ic:"✨", d:"الباب الثاني: شكله ﷺ ومعاني الكلمات", q:[
+ ["معنى «رَجِل الشعر»:","ليس مسترسلًا ولا جعدًا، فيه تثنٍّ خفيف","شديد الجعودة","ناعم مسترسل تمامًا","قصير جدًا","ليس مسترسلًا ولا جعدًا وإنما فيه تَثَنٍّ خفيف."],
+ ["حرص النبي ﷺ في آخر عمره أن يفرق شعره:","مخالفةً لأهل الكتاب","موافقةً لقريش","لطوله","للتجمّل في الحرب","يفرقه مخالفةً لأهل الكتاب."],
+ ["معنى «أشكل العين»:","في بياضها حُمرة","شديد سواد العين","واسع العين","طويل الأهداب","أشكل العين: في بياضها حمرة."],
+ ["معنى «أدعج العينين»:","فيهما سعة وشدّة سواد","في بياضهما حمرة","صغيرتان","مائلتان للزرقة","أدعج: سعة وشدة سواد ما هو أسود فيهما."],
+ ["«طويل الأشفار» يعني:","طويل الأهداب","طويل الحواجب","واسع الجبين","طويل الشعر","الأشفار = الأهداب."],
+ ["«أقنى العِرنين» يعني:","مرتفع قصبة الأنف","مرتفع أرنبة الأنف","أنفه صغير","أنفه عريض","العرنين: الأنف؛ أقنى: مرتفع القصبة، غير أشمّ."],
+ ["«ضليع الفم» يعني:","واسع الفم","صغير الفم","غليظ الشفتين","متفرّق الأسنان","ضليع الفم: واسعه."],
+ ["كانت لحيته ﷺ:","كثّة","خفيفة","طويلة جدًا","قليلة الشعر","كثّ اللحية."],
+ ["شُبّهت عنقه ﷺ في اللمعان والوضاءة بـ:","إبريق الفضة","القمر","الشمس","اللؤلؤ","كإبريق الفضة."],
+ ["أين يقع خاتم النبوة؟","بين كتفيه","على صدره","على كتفه الأيمن","في كفّه","بين كتفيه خاتم النبوة."],
+ ["خاتم النبوة بحجم:","بيض الحَجَلة","حبة العنب","كفّ اليد","حبة التمر","بروز لحمي بحجم بيض الحجلة، لونه كلون الجسد."],
+ ["«المَسْرُبة» هي:","خيط شعر رفيع من أعلى الصدر إلى السرّة","شعر الذراعين","مفصل الكتف","وسط الظهر","طويل المسربة: خيط شعر رفيع من أعلى الصدر إلى سرّته."],
+ ["بطنه وصدره ﷺ سواء، ليس بسمين.",true,"صح."],
+ ["«ضخم الكراديس» وصفٌ لـ:","المفاصل","الرأس","القدمين","الكفّين","مفاصله: ضخم الكراديس."],
+ ["«أزهر اللون» يعني:","أبيض مُشرَب بحمرة","أسمر","أبيض شديد البياض","حنطيّ","أبيض مشرب بحمرة."],
+ ["طوله ﷺ:","مربوع القامة أقرب إلى الطول","طويل جدًا","قصير","مربوع أقرب إلى القِصر","مربوع القامة أقرب إلى الطول."],
+ ["قدماه ﷺ «مسيحتان» أي:","ينبو عنهما الماء","فيهما شقوق","طويلتان","صغيرتان","مسيحتان ينبو عنهما الماء."],
+ ["معنى «يتقلّع» في مشيته:","يرفع قدمه عن الأرض ولا يمسح مسحًا","يمشي ببطء","يلتفت كثيرًا","يمشي على أطراف أصابعه","التقلّع: يرفع قدمه عن الأرض؛ والتكفّؤ: يمشي بقوة واتزان."],
+ ["كان نظره ﷺ إلى السماء أكثر من نظره إلى الأرض.",false,"خطأ: نظره إلى الأرض أكثر من نظره للسماء."],
+ ["كان ضحكه ﷺ:","التبسّم","القهقهة","نادرًا جدًا","بصوت يسمعه البعيد","ضحكه التبسّم، وقد تبدو نواجذه، يسمعه القريب دون البعيد."],
+ ["كفّه ﷺ:","غليظ الكفّ مع ليونة، واسع الراحة","صغير الكفّ","خشن الكفّ بلا ليونة","ضيّق الراحة","غليظ الكف مع ليونة، واسع الراحة."]
+]},
+{ t:"صفاته الخُلُقية", ic:"💎", d:"الباب الثاني: أخلاقه ﷺ ورواة الأحاديث", q:[
+ ["مَن قالت: «كان خلقه القرآن»؟","عائشة","خديجة","أم سلمة","حفصة","سُئلت عائشة عن خلقه فقالت: كان خلقه القرآن."],
+ ["كان النبي ﷺ يغضب لنفسه إذا ظُلم.",false,"خطأ: لا يغضب لنفسه إلا أن تُنتهك حرمات الله."],
+ ["«ما سُئل النبي ﷺ عن شيء قط فقال: لا» رواه:","جابر بن عبد الله","أنس بن مالك","ابن عباس","أبو هريرة","جابر بن عبد الله."],
+ ["«كنا إذا احمرّ البأس… اتّقينا برسول الله ﷺ» قالها:","عليّ بن أبي طالب","عمر بن الخطاب","الزبير","خالد بن الوليد","عليّ رضي الله عنه."],
+ ["يوم حُنين، مَن كان آخذًا بلجام بغلة النبي ﷺ؟","أبو سفيان بن الحارث","العباس","أبو بكر","عليّ","أبو سفيان بن الحارث."],
+ ["أكمل: «أنا النبيّ لا كذب…»","أنا ابن عبد المطلب","أنا ابن هاشم","أنا رسول الله","أنا ابن الذبيحين","أنا النبي لا كذب، أنا ابن عبد المطلب."],
+ ["كان النبي ﷺ أجود ما يكون في:","رمضان","الحج","العيد","الجمعة","رواه ابن عباس."],
+ ["«كان النبي ﷺ أحسن الناس، وأجود الناس، وأشجع الناس» رواه:","أنس بن مالك","جابر","عليّ","البراء","أنس بن مالك."],
+ ["من الألفاظ التي تكلّم بها النبي ﷺ ولم تُسمع من العرب قبله:","حَمِيَ الوطيس","سبق السيف العَذَل","رجع بخُفّي حُنين","عند جُهينة الخبر اليقين","مثل: مات حتف أنفه، حمي الوطيس، لا يُلدغ المؤمن من جحر مرتين."],
+ ["العالِم الذي تكلّم عن فصاحة النبي ﷺ في المقرر:","الخطّابي","ابن كثير","النووي","ابن هشام","يقول الخطّابي: اختار له من اللغات أعربها…"],
+ ["أكمل: «هوّن عليك فإني لست بملك، إنما أنا ابن امرأة من قريش كانت تأكل…»","القديد","الخبز","التمر","الشعير","كانت تأكل القديد."],
+ ["رأت قيلة بنت مخرمة النبي ﷺ قاعدًا:","القُرفصاء","متربّعًا","متّكئًا","على ركبتيه","قاعد القرفصاء متخشّعًا."],
+ ["«ما رأيت أحدًا أكثر تبسّمًا من رسول الله ﷺ» قالها:","عبد الله بن الحارث","أنس بن مالك","عائشة","أبو سعيد الخدري","عبد الله بن الحارث."],
+ ["«كان أشدّ حياءً من العذراء في خدرها» رواه:","أبو سعيد الخدري","جابر بن عبد الله","عائشة","البراء بن عازب","أبو سعيد الخدري."],
+ ["«لا ينبغي لنبيّ أن تكون له خائنة الأعين» قالها في شأن:","عبد الله بن أبي سرح","كعب بن الأشرف","أبي جهل","عبد الله بن أُبيّ","يوم الفتح لما جاء عثمان بعبد الله بن أبي سرح."],
+ ["مَن جاء بعبد الله بن أبي سرح يوم الفتح ليبايع؟","عثمان بن عفان","العباس","أبو بكر","عمر","عثمان بن عفان."],
+ ["قال النبي ﷺ: «أفلا أحب أن أكون عبدًا شكورًا» لمّا سُئل عن:","قيامه الليل حتى تتفطّر قدماه","صيامه الدهر","كثرة صدقته","بكائه في الصلاة","سألته عائشة: لِمَ تصنع هذا وقد غُفر لك؟"],
+ ["سمعه البراء بن عازب يقرأ في العشاء بـ:","التين والزيتون","الشمس وضحاها","الملك","الأعلى","فما سمعت أحدًا أحسن صوتًا منه."],
+ ["«إن كانت الأَمَة لتأخذ بيد النبي ﷺ فتنطلق به حيث شاءت» رواه:","أنس","جابر","عائشة","ابن مسعود","أنس رضي الله عنه."],
+ ["«ما شبع آل محمد من خبز الشعير ___ متتابعين حتى قُبض»:","يومين","ثلاثة أيام","أسبوعًا","شهرًا","يومين متتابعين."],
+ ["كان النبي ﷺ يبايع النساء بالمصافحة.",false,"خطأ: ما مسّت يده يد امرأة قط، ما كان يبايعهن إلا بالكلام."],
+ ["ما ضرب رسول الله ﷺ خادمًا له ولا امرأة.",true,"صح، من حديث عائشة."],
+ ["كان النبي ﷺ يقبل الهدية و:","يُثيب عليها","يردّها","يتصدّق بها كلها","لا يقبلها من النساء","يقبل الهدية ويثيب عليها."],
+ ["«ما خُيّر بين أمرين إلا اختار أيسرهما ما لم يكن…»","مأثمًا","صعبًا","مكروهًا","في الحرب","ما لم يكن إثمًا."]
+]},
+{ t:"من المولد إلى البعثة", ic:"🌙", d:"الباب الثالث: الولادة، الرضاعة، الشباب", q:[
+ ["وُلد النبي ﷺ يوم:","الاثنين","الجمعة","الخميس","الثلاثاء","يوم الاثنين."],
+ ["وُلد النبي ﷺ في عام:","الفيل","الحزن","الوفود","الجماعة","عام الفيل."],
+ ["المشهور أنه وُلد في:","12 ربيع الأول","2 ربيع الأول","10 رمضان","8 ربيع الآخر","الثاني عشر من ربيع الأول (وقيل 2، وقيل 8 أو 10)."],
+ ["وُلد النبي ﷺ وأبوه عبد الله قد مات.",true,"صح: وُلد بعد أن ودّع والده الدنيا فنشأ يتيمًا."],
+ ["أرضعته بعد أمّه آمنة:","ثُويبة مولاة أبي لهب","حليمة السعدية","أم أيمن","خديجة","ثويبة مولاة أبي لهب."],
+ ["أخواه من الرضاعة من ثُويبة:","حمزة وأبو سلمة المخزومي","العباس وأبو طالب","عليّ وجعفر","أبو بكر وعمر","حمزة وأبو سلمة المخزومي."],
+ ["حليمة السعدية من:","بني سعد","بني هاشم","بني النجار","ثقيف","مرضعات بني سعد."],
+ ["لماذا أعرضت المرضعات عن النبي ﷺ؟","لأنه يتيم","لأنه مريض","لفقر أمّه فقط","لبُعد مكة","يطمعن في المعروف من والد الرضيع."],
+ ["كم مكث النبي ﷺ في بني سعد؟","4 أعوام","عامين","6 أعوام","سنة","استبقته حليمة بعد العامين، فمكث أربعة أعوام."],
+ ["أكمل: «أنا أعربكم، أنا قرشيّ، واسترضعت في…»","بني سعد بن بكر","بني هاشم","بني النجار","هُذيل","واسترضعت في بني سعد بن بكر."],
+ ["من فوائد الاسترضاع في البادية:","يصحّوا أجسامًا ويفصحوا لسانًا ويقووا جَنانًا","تعلّم التجارة","حفظ الشعر","تعلّم الرماية فقط","يصحوا أجسامًا، ويفصحوا لسانًا، ويقووا جنانًا."],
+ ["مَن أخبر حليمة بحادثة شقّ الصدر؟","ابنها","زوجها","آمنة","راعٍ من بني سعد","اشتدّ ابن حليمة في طلب أمه فحدّثها."],
+ ["في حادثة شق الصدر نزل:","رجلان يلبسان البياض","ملك واحد","ثلاثة رجال","طائر أبيض","رجلان يلبسان البياض."],
+ ["ماتت أمّ النبي ﷺ وعمره:","6 سنوات","4 سنوات","8 سنوات","سنتان","وهو في السادسة."],
+ ["سافرت به أمّه إلى يثرب لزيارة:","أخوال أبيه من بني النجار","أعمامه","أخوالها من بني زهرة","قبر أبيه فقط","أخوال أبيه من بني النجار."],
+ ["مَن أكملت الطريق بالنبي ﷺ إلى مكة بعد وفاة أمه؟","أم أيمن بَرَكة","حليمة","ثويبة","خديجة","أم أيمن بركة."],
+ ["مات جدّه عبد المطّلب والنبي ﷺ في:","الثامنة","السادسة","العاشرة","الثانية عشرة","في الثامنة من عمره."],
+ ["انتقل النبي ﷺ إلى كفالة أبي طالب بـ:","وصيّة من جدّه","اختيار قريش","قرعة بين أعمامه","طلب من حليمة","بوصيّة من جدّه."],
+ ["أبو طالب هو:","شقيق عبد الله والد النبي ﷺ","أخو آمنة","ابن عمّ النبي ﷺ","أخوه من الرضاعة","كان شقيق عبد الله والد النبي."],
+ ["رعى النبي ﷺ الغنم لأهل مكة على:","قراريط","دنانير","تمر","شعير","رعاها بقراريط لأهل مكة."],
+ ["كان أبو طالب يعيل:","10 من الولد","5 من الولد","3 من الولد","12 من الولد","وهو المعيل لعشرة من الولد."],
+ ["رحلته الأولى للشام مع عمّه وعمره:","12 سنة","25 سنة","8 سنوات","15 سنة","وهو في الثانية عشرة."],
+ ["أين تفرّس الراهب فيه النبوة في الرحلة الأولى؟","بُصرى","دمشق","بيت المقدس","تبوك","حتى إذا وصلوا بُصرى."],
+ ["حذّر الراهبُ أبا طالب على النبي ﷺ من:","اليهود","الروم","قريش","الفرس","خوفًا عليه من اليهود."],
+ ["غلام خديجة الذي خرج مع النبي ﷺ في تجارتها:","ميسرة","زيد بن حارثة","عامر بن فهيرة","بلال","غلامها ميسرة."],
+ ["خرج مع النبي ﷺ لخطبة خديجة عمّاه:","حمزة وأبو طالب","العباس وأبو لهب","حمزة والعباس","أبو طالب وأبو لهب","فخرج إلى والدها مع عمّه حمزة وأبي طالب."],
+ ["سبب إعادة قريش بناء الكعبة:","طغيان السيل","حريق","حرب","زلزال","طغى السيل على الكعبة."],
+ ["ارتضت قريش في الحجر الأسود التحاكم إلى أول داخل من:","باب الصفا","باب بني شيبة","باب السلام","باب العمرة","أول مُقبل من باب الصفا."],
+ ["قالت قريش لمّا رأته: «هذا محمد…»","الأمين","الصادق","الحكيم","الكريم","هذا محمد الأمين."],
+ ["كانت حادثة التحكيم في الحجر الأسود قبل البعثة بـ:","5 أعوام","10 أعوام","سنتين","15 عامًا","قبل البعثة بخمسة أعوام."],
+ ["مَن قال للنبي ﷺ: «لو رفعت إزارك حتى لا تضرّك الحجارة»؟","عمّه العباس","عمّه أبو طالب","عمّه حمزة","أبو بكر","عمّه العباس."],
+ ["كان النبي ﷺ لا يرى رؤيا إلا جاءت مثل:","فلق الصبح","ضوء القمر","البرق","الشمس","الرؤيا الصادقة… كفلق الصبح."],
+ ["من إرهاصات النبوة: كان يسمع الشجر والحجر يُسلّم عليه.",true,"صح."]
+]},
+{ t:"البعثة والدعوة في مكة", ic:"📜", d:"الباب الثالث: الوحي، الأذى، الحبشة، العقبة", q:[
+ ["نزل الوحي على النبي ﷺ في:","غار حراء","غار ثور","المسجد الحرام","بيته","وهو بغار حراء."],
+ ["نزل الوحي في شهر:","رمضان","ربيع الأول","رجب","ذي الحجة","ففجأه الحق في رمضان."],
+ ["عمر النبي ﷺ عند البعثة:","40 سنة","25 سنة","35 سنة","43 سنة","وله من العمر أربعون عامًا."],
+ ["معنى «يتحنّث»:","يُزيل الحِنث (الإثم) عنه","ينام","يتأمّل النجوم","يحفظ الشعر","أي يزيل الحنث عنه مما يراه ويسمعه من الشرك."],
+ ["كم مرة قال جبريل للنبي ﷺ «اقرأ» قبل أن يقرأ عليه الآيات؟","3","2","1","7","وأعادها الثالثة."],
+ ["قال النبي ﷺ «زمّلوني زمّلوني» بعد:","نزول «اقرأ» في غار حراء","رؤية جبريل على كرسي","عودته من الطائف","الإسراء","رجع إلى خديجة ترجف بوادره."],
+ ["قال النبي ﷺ «دثّروني دثّروني» بعد:","رؤية جبريل على كرسي بين السماء والأرض","نزول «اقرأ»","موت خديجة","غزوة بدر","فنزلت ﴿يا أيها المدثر﴾."],
+ ["من صفات النبي ﷺ التي ذكرتها خديجة لتثبّته:","تحمل الكَلّ وتَقري الضيف","تحفظ الشعر","تقود الجيوش","تكثر الصيام","تصل الرحم، وتحمل الكَلّ، وتكسب المعدوم، وتقري الضيف، وتعين على نوائب الحق."],
+ ["ورقة بن نوفل بالنسبة لخديجة:","ابن عمّها","أخوها","عمّها","خالها","ابن عمها."],
+ ["قال ورقة: «هذا الناموس الذي أُنزل على…»","موسى","عيسى","إبراهيم","نوح","الناموس الذي أُنزل على موسى."],
+ ["أول من صدّق النبي ﷺ:","خديجة","أبو بكر","عليّ","زيد بن حارثة","فكانت أول من يصدّقه في خبره."],
+ ["أول من آمن من الرجال:","أبو بكر","عليّ","عثمان","زيد بن حارثة","سبق أبو بكر الرجال إلى الإيمان."],
+ ["مدة فتور الوحي في القول الأول بالمقرر:","40 يومًا","سنتان","3 سنوات","10 أيام","مكث أربعين لا يرى الوحي، وقيل 6 أشهر، وقيل سنة."],
+ ["كان مقرّ الدعوة السرية:","دار الأرقم بن أبي الأرقم","بيت أبي بكر","غار حراء","دار الندوة","في دار الأرقم قرب الكعبة."],
+ ["مدة الدعوة السرية:","3 سنوات","سنة","5 سنوات","10 سنوات","حتى إذا انقضت سنوات ثلاث أُمر بالجهر."],
+ ["سيّد بلال الذي عذّبه:","أمية","أبو جهل","أبو لهب","الوليد","فيتلقاه سيده أمية بالسياط."],
+ ["مَن اشترى بلالًا وأعتقه؟","أبو بكر","عثمان","العباس","النبي ﷺ","اشتراه أبو بكر فأعتقه."],
+ ["قتل سميّة وزوجها ياسر:","أبو جهل","أمية","أبو لهب","عقبة","قتل أبو جهل سمية وزوجها ياسر."],
+ ["مَن حاول قتل النبي ﷺ بصخرة؟","أبو جهل","أبو لهب","أمية","أبو سفيان","فحال الله بينه وبين نبيه."],
+ ["أول هجرة في الإسلام:","إلى الحبشة","إلى المدينة","إلى الطائف","إلى الشام","فكانت أول هجرة في الإسلام."],
+ ["عدد المهاجرين في الهجرة الأولى للحبشة:","12 رجلًا و5 نساء","100","70 رجلًا","5 رجال و12 امرأة","خمس من النساء واثنا عشر رجلًا."],
+ ["كانت الهجرة الأولى للحبشة في:","رجب سنة 5 من البعثة","رمضان سنة 3","محرم سنة 10","رجب سنة 1 هـ","في رجب في السنة الخامسة للبعثة."],
+ ["سبب رجوع المهاجرين الأوائل من الحبشة:","إشاعة إسلام قريش","موت النجاشي","طردهم","وفاة أبي طالب","شاعت شائعة بإسلام قريش."],
+ ["عدد المهاجرين في الهجرة الثانية للحبشة:","100","12","70","300","هاجر مئة من الصحابة."],
+ ["مَن أسمع النجاشي آيات القرآن؟","جعفر","عثمان","مصعب","أبو سلمة","فأسمعه جعفر آيات من القرآن."],
+ ["أسلم النجاشي وأبى أن يُسلّم المسلمين لقريش.",true,"صح."],
+ ["مدة الحصار في الشِّعب:","3 سنوات","سنة","5 سنوات","10 سنوات","مكثوا على هذا سنوات ثلاث."],
+ ["من بني هاشم لم يدخل الشعب:","أبو لهب","أبو طالب","العباس","حمزة","مؤمنهم وكافرهم إلا أبا لهب."],
+ ["أكلت صحيفة المقاطعة:","الأَرَضة","النار","الفئران","المطر","أكلتها الأرضة ولم يبقَ إلا ذكر الله."],
+ ["عام الحزن هو عام وفاة:","أبي طالب وخديجة","حمزة وخديجة","عبد المطلب وآمنة","أبي طالب وعبد المطلب","وفاة عمه أبي طالب وزوجه خديجة."],
+ ["خرج النبي ﷺ إلى الطائف يطلب النصرة من:","ثقيف","هوازن","غطفان","الخزرج","إلى بني ثقيف في الطائف."],
+ ["قبّل الغلامُ النصرانيُّ رأسَ النبي ﷺ ويديه لمّا:","عرف أنه نبيّ","أعطاه مالًا","شفاه من مرض","علّمه القرآن","فلما استفهم منه عرف أنه نبي."],
+ ["أين أسلم نفر من الجن؟","نخلة","الطائف","حراء","قباء","نزل بمنطقة نخلة وصلّى بها."],
+ ["الإسراء والمعراج كان في العام:","العاشر من البعثة","الأول من الهجرة","الخامس من البعثة","الثالث عشر من البعثة","في العام العاشر."],
+ ["فُرض في المعراج:","الصلوات الخمس","الصيام","الزكاة","الحج","وفرض الله على أمته الصلوات الخمس."],
+ ["صلّى النبي ﷺ إمامًا بالأنبياء في:","بيت المقدس","المسجد الحرام","السماء السابعة","سدرة المنتهى","وهناك صلّى إمامًا بالأنبياء."],
+ ["مَن كان يتبع النبي ﷺ في المواسم ويحذّر القبائل منه؟","عمّه أبو لهب","أبو جهل","أبو سفيان","أمية","عمّه أبو لهب."],
+ ["عدد أول من أسلم من الخزرج:","6","12","70","3","ستة رجال من الخزرج."],
+ ["بيعة العقبة الأولى كانت مع:","12 رجلًا","6 رجال","70 رجلًا وامرأتين","100 رجل","أقبل اثنا عشر رجلًا."],
+ ["سُمّيت بيعة العقبة الأولى:","بيعة النساء","بيعة الرضوان","بيعة الحرب","بيعة الشجرة","بيعة لا قتال فيها، سُمّيت بيعة النساء."],
+ ["أرسل النبي ﷺ مع أهل العقبة الأولى ليعلّمهم القرآن:","مصعب بن عمير وعمرو بن أم مكتوم","عليًّا وجعفر","أبا بكر وعمر","زيد بن حارثة","مصعب بن عمير وعمرو بن أم مكتوم."],
+ ["عدد أهل بيعة العقبة الثانية:","أكثر من 70 رجلًا وامرأتان","12 رجلًا","6 رجال","1500","ما يزيد على سبعين رجلًا وامرأتان."],
+ ["بيعة العقبة الثانية كانت على القتال.",true,"صح، بايعوه على أن يمنعوه مما يمنعون منه نساءهم."],
+ ["وعد النبي ﷺ أهل العقبة الثانية إن وفَوا بـ:","الجنة","الغنائم","المُلك","الأمان","وعدهم بالجنة ولم يزد."]
+]},
+{ t:"الهجرة والسنوات 1–5", ic:"🐪", d:"الباب الثالث: الهجرة والمدينة وغزوات أول خمس سنين", q:[
+ ["مَن خلّفه النبي ﷺ في مكانه ليلة الهجرة؟","عليّ","أبو بكر","زيد بن حارثة","عامر بن فهيرة","أخلف عليًّا في مكانه."],
+ ["مَن كان يرعى الغنم ويسقيهما ويُضلّل الأثر في الهجرة؟","عامر بن فُهيرة","عبد الله بن أبي بكر","بلال","ميسرة","عامر بن فهيرة."],
+ ["كانت تأتيهما بالطعام في الهجرة:","أسماء بنت أبي بكر","عائشة","أم أيمن","فاطمة","أسماء بنت أبي بكر."],
+ ["كان يأتيهما بخبر قريش:","عبد الله بن أبي بكر","عامر بن فهيرة","عليّ","أبو سلمة","أخوها عبد الله."],
+ ["مرّ النبي ﷺ في طريق الهجرة بخيمة:","أم معبد","أم أيمن","حليمة","أم سليم","وليس عندها إلا شاة أضرّها الجهد."],
+ ["أول مسجد بُني في الإسلام:","مسجد قباء","المسجد النبوي","مسجد الجمعة","مسجد القبلتين","بنى في قباء مسجدًا فكان أول مسجد."],
+ ["صلّى النبي ﷺ أول جمعة في ديار:","بني سالم","بني النجار","بني عوف","بني ساعدة","فصلّى في ديار بني سالم."],
+ ["وصل النبي ﷺ المدينة:","ضحى الاثنين 12 ربيع الأول","ليلة الجمعة 1 محرم","فجر الخميس 10 رمضان","ظهر الاثنين 1 ربيع الأول","ضحى يوم الاثنين الثاني عشر من ربيع الأول."],
+ ["أقام النبي ﷺ أثناء بناء المسجد في دار:","أبي أيوب الأنصاري","سعد بن معاذ","أسعد بن زرارة","أبي بكر","دار أبي أيوب الأنصاري."],
+ ["الأرض التي بركت فيها الناقة كانت لـ:","غلامين يتيمين","أبي أيوب","اليهود","سعد بن عبادة","لغلامين يتيمين فاشتراها منهما."],
+ ["المؤاخاة كانت بين:","المهاجرين والأنصار","الأوس والخزرج","المسلمين واليهود","قريش وثقيف","آخى بين المهاجرين والأنصار."],
+ ["كان المهاجرون والأنصار يتوارثون بالمؤاخاة في البداية.",true,"صح، إرثًا مقدّمًا على القرابة."],
+ ["شُرع الأذان برؤيا رآها الصحابي:","عبد الله بن زيد","بلال","عمر","أبو بكر","برؤيا رآها الصحابي عبد الله بن زيد."],
+ ["فُرض الصيام والزكاة في السنة:","الثانية للهجرة","الأولى","الثالثة","الخامسة","في السنة الثانية من الهجرة."],
+ ["صلّى المسلمون إلى بيت المقدس:","16 شهرًا","سنة","سنتين","6 أشهر","ستة عشر شهرًا."],
+ ["أول غزوات النبي ﷺ:","الأبواء","بدر","أحد","بني قينقاع","غزوة الأبواء في صفر سنة 2 هـ، ورجع بغير حرب."],
+ ["أول السرايا:","سريّة حمزة بن عبد المطلب","سريّة عبد الله بن جحش","سريّة زيد بن حارثة","سريّة مصعب","في ثلاثين من المهاجرين إلى سيف البحر."],
+ ["عدد السرايا اختُلف فيه ما بين:","40 إلى 70","10 إلى 20","100 إلى 200","5 إلى 10","ما بين أربعين إلى سبعين."],
+ ["أول غنيمة وأول أسيرين في الإسلام كانت في:","سريّة عبد الله بن جحش","غزوة بدر","سريّة حمزة","غزوة الأبواء","بقيادة عبد الله بن جحش."],
+ ["اتّهم المشركون النبي ﷺ بعد سرية ابن جحش بأنه:","يستحلّ الأشهر الحرم","يقطع الرحم","يسرق القوافل","يقتل الأسرى","أشاعوا أن محمدًا يستحل الأشهر الحرم."],
+ ["خرج المسلمون في بدر بـ:","300 رجل","1000 رجل","700 رجل","3000 رجل","بثلاثمئة رجل."],
+ ["عدد جيش المشركين في بدر:","1000","300","3000","10000","وفيهم ألف مقاتل."],
+ ["خرج المسلمون في بدر أصلًا لملاقاة:","عِير أبي سفيان","جيش مكة","يهود المدينة","الروم","لملاقاة عير أبي سفيان."],
+ ["أشار على النبي ﷺ في بدر:","الحُباب بن المنذر","سعد بن معاذ","سلمان","عمر","الحباب بن المنذر."],
+ ["أُلقي قتلى المشركين في بدر في:","بئر القَليب","بئر معونة","بئر زمزم","الخندق","وأُلقي بهم في بئر القليب."],
+ ["مَن نجا من سادات مكة في بدر؟","أبو سفيان","أبو جهل","أمية","عتبة","تقتّلت سادات مكة كلهم غير أبي سفيان."],
+ ["أجلى النبي ﷺ بعد بدر يهود:","بني قينقاع","بني النضير","بني قريظة","خيبر","عقابًا لهم على خيانة العهود."],
+ ["كعب بن الأشرف أمّه من:","بني النضير","بني قريظة","بني قينقاع","قريش","وكانت أمه من بني النضير."],
+ ["عدد جيش قريش في أُحد:","3000","1000","10000","700","في ثلاثة آلاف مقاتل."],
+ ["انسحب يوم أحد بثلث الجيش:","عبد الله بن أُبيّ بن سلول","خالد بن الوليد","أبو سفيان","كعب بن الأشرف","زعيم النفاق في المدينة."],
+ ["مَن التفّ حول جبل الرماة يوم أحد؟","خالد بن الوليد","أبو سفيان","عكرمة","عمرو بن العاص","وكان في قيادة المشركين."],
+ ["عدد شهداء أُحد:","70","12","300","22","واستشهاد سبعين منهم حمزة ومصعب."],
+ ["خرج المسلمون إلى حمراء الأسد:","صبيحة اليوم التالي لأحد","بعد شهر من أحد","قبل أحد","بعد الخندق","وهم مثقلون بالجراح، وأشعلوا نارًا عظيمة."],
+ ["في حادثة الرجيع أرسل النبي ﷺ:","6 من أهل القرآن","70 من الصحابة","12 رجلًا","100 رجل","ستة نفر مع وفد عضل والقارة فغدروهم."],
+ ["في بئر معونة غُدر بـ:","70 من الصحابة","6 من الصحابة","12 من الصحابة","300 من الصحابة","أرسل سبعين من الصحابة فغدروهم وقتلوهم."],
+ ["ذهب النبي ﷺ إلى بني النضير ليستعين بهم في:","دية القتيلين","حفر الخندق","حرب قريش","بناء المسجد","فغدروه وأرادوا قتله، فأجلاهم."],
+ ["في غزوة ذات الرِّقاع خرج النبي ﷺ لملاقاة:","غطفان","قريش","هوازن","الروم","وقيل صلّى فيها صلاة الخوف."],
+ ["عدد الأحزاب في غزوة الخندق:","10,000","3,000","1,000","100,000","ساروا بعشرة آلاف مقاتل بقيادة أبي سفيان."],
+ ["بشّر النبي ﷺ أثناء حفر الخندق بفتح:","الشام والعراق","مكة والطائف","خيبر وفدك","اليمن ومصر","بشّرهم بفتح الشام والعراق."],
+ ["مَن أوقع الفتنة بين قريظة والأحزاب؟","نُعيم بن مسعود","سلمان الفارسي","حذيفة","سعد بن معاذ","نعيم بن مسعود."],
+ ["مَن حكم في بني قريظة؟","سعد بن معاذ","سعد بن عبادة","النبي ﷺ","عمر","وكان صاحبهم (حليفهم) قبل الإسلام."],
+ ["عدد البيوت التي أعتقها الصحابة من بني المصطلق:","قرابة 80 بيتًا","10 بيوت","200 بيت","40 بيتًا","لمصاهرتهم رسول الله ﷺ."],
+ ["في حادثة الإفك، مَن وجد عائشة وأركبها بعيره؟","صفوان بن المعطّل","زيد بن حارثة","أسامة","عليّ","صفوان بن المعطّل."],
+ ["نزلت براءة عائشة في سورة:","النور","الأحزاب","النساء","التوبة","آيات سورة النور."]
+]},
+{ t:"السنوات 6–11 هـ", ic:"🏳️", d:"الباب الثالث: الحديبية حتى الوفاة", q:[
+ ["سبب بيعة الرضوان:","إشاعة مقتل عثمان","منع المسلمين من الحج","غدر بني قريظة","موت النجاشي","احتجزت قريش عثمان وأشاعوا قتله."],
+ ["بايع المسلمون في بيعة الرضوان على:","القتال تحت الشجرة","الهجرة","الإسلام","الصلح","بايعوه على القتال تحت الشجرة."],
+ ["مفاوض قريش في صلح الحديبية:","سهيل بن عمرو","أبو سفيان","خالد بن الوليد","عكرمة","أرسلت مفاوضها سهيل بن عمرو."],
+ ["مدة وقف القتال في صلح الحديبية:","10 سنين","سنة","5 سنين","3 سنين","وأن يتوقف القتال عشر سنين."],
+ ["من بنود الحديبية: من جاء المسلمين من المشركين بغير إذن أهله:","يُرَدّ","يبقى","يُقتل","يُفتدى","ومن يأتِ المسلمين من المشركين في غير إذن أهله ردّوه."],
+ ["سمّى الله صلح الحديبية:","فتحًا مبينًا","نصرًا عزيزًا","يوم الفرقان","صلحًا كريمًا","بشّرهم أنه فتح مبين."],
+ ["صالح النبي ﷺ بعض أهل خيبر على:","نصف الثمر","ثلث الثمر","الجزية فقط","كل الثمر","صالح بعض أهلها على النصف من الثمر."],
+ ["فُتحت بعد خيبر حصون:","فدك وتيماء","الطائف","تبوك","مؤتة","حصون فدك وتيماء."],
+ ["المرأة التي أهدت الشاة المسمومة:","زينب بنت الحارث","صفيّة","جويرية","هند","زينب بنت الحارث اليهودية."],
+ ["مَن أخبر النبي ﷺ أن الشاة مسمومة؟","الذراع","جبريل","صحابي","المرأة نفسها","أخبره الذراع أنه مسموم."],
+ ["في عمرة القضاء خرج المشركون من مكة إلى الجبال:","3 أيام","يومًا","أسبوعًا","10 أيام","ثلاثة أيام."],
+ ["قائد جيش مؤتة الأول:","زيد بن حارثة","خالد بن الوليد","جعفر","عبد الله بن رواحة","على رأسه زيد بن حارثة."],
+ ["ترتيب حمل الراية في مؤتة:","زيد ← جعفر ← ابن رواحة ← خالد","جعفر ← زيد ← خالد ← ابن رواحة","خالد ← زيد ← جعفر ← ابن رواحة","زيد ← ابن رواحة ← جعفر ← خالد","زيد ثم جعفر ثم عبد الله بن رواحة ثم خالد."],
+ ["عدد الروم في مؤتة:","100,000 فارس","10,000","3,000","1,000","بمئة ألف فارس."],
+ ["فُتح على خالد في مؤتة بـ:","الكرّ والفرّ والحيلة","المدد من المدينة","الصلح","الريح","بالكر والفر والحيلة."],
+ ["سبب فتح مكة:","اعتداء بني بكر على خزاعة","قتل عثمان","منع العمرة","غدر يهود","نقض بنو بكر (حلف قريش) العهد واعتدوا على خزاعة."],
+ ["عدد جيش فتح مكة:","8,000","10,000","3,000","30,000","بجيش قوامه ثمانية آلاف رجل."],
+ ["كان فتح مكة في:","رمضان سنة 8 هـ","شوال سنة 8 هـ","رمضان سنة 2 هـ","ذي القعدة سنة 6 هـ","في رمضان من السنة الثامنة."],
+ ["أسلم أبو سفيان لما:","استعرض جيش المسلمين","دخل النبي مكة","انتهت حنين","أُسر في بدر","عندما استعرض أبو سفيان الجيش أسلم."],
+ ["دخل النبي ﷺ مكة يوم الفتح:","مطأطئًا رأسه تواضعًا لله","رافعًا رايته","على فرسه مسرعًا","ليلًا سرًّا","مطأطئًا رأسه تواضعًا لله."],
+ ["قائد هوازن في حنين:","مالك بن عوف","أبو سفيان","عامر بن الطفيل","سهيل","بقيادة مالك بن عوف ومعه ثقيف."],
+ ["أخرجت هوازن معها النساء والأطفال والأنعام:","حتى لا يفرّوا","للتجارة","للخدمة","للفداء","حتى لا يفرّوا."],
+ ["مَن نادى يوم حنين: «يا معشر الأنصار، يا أصحاب الشجرة»؟","العباس","عليّ","أبو بكر","عمر","أخذ العباس ينادي فيهم."],
+ ["تحصّن مالك بن عوف وثقيف بعد حنين في:","الطائف","مكة","خيبر","نجد","في حصن الطائف."],
+ ["قال النبي ﷺ للأنصار: «المحيا محياكم والممات مماتكم» بعد:","توزيع غنائم حنين","فتح خيبر","بدر","الحديبية","عتبوا لما أعطى الغنائم للمؤلفة قلوبهم."],
+ ["جهّز جيش تبوك من ماله:","عثمان","أبو بكر","عبد الرحمن بن عوف","طلحة","وجهّز عثمان الجيش من ماله."],
+ ["وقع قتال شديد مع الروم في غزوة تبوك.",false,"خطأ: لم يصب قتالًا، وصالح بعض القبائل ورجع."],
+ ["مسجد الضرار بناه:","المنافقون","اليهود","المشركون","الأعراب","فهدمه النبي وحرّقه."],
+ ["أمير الحج سنة 9 هـ:","أبو بكر","عليّ","عمر","عثمان","حجّة أبي بكر."],
+ ["أُرسل عليّ مع أبي بكر في حجة سنة 9 ليقرأ سورة:","التوبة","الأنفال","الفتح","النصر","ليقرأ سورة التوبة إعلانًا بترك العهود."],
+ ["عام الوفود هو العام:","التاسع","العاشر","الثامن","السادس","دخلت القبائل في دين الله أفواجًا."],
+ ["خطبة الوداع كانت يوم:","عرفة","النحر","التروية","الجمعة","وقف خطيبًا يوم عرفة."],
+ ["عدد المسلمين في حجة الوداع (القول الأول):","30,000","10,000","100,000","8,000","ثلاثون ألفًا وقيل أربعون."],
+ ["قتل الأسود العنسي:","فيروز الديلمي","خالد بن الوليد","وحشي","عليّ","قتله الصحابي فيروز الديلمي."],
+ ["ارتدّت مع مسيلمة:","بنو حنيفة","بنو تميم","ثقيف","هوازن","ادّعى مسيلمة النبوة وارتدت بنو حنيفة."],
+ ["بدأ وجع النبي ﷺ في بيت:","ميمونة","عائشة","حفصة","أم سلمة","بدأه الوجع في بيت ميمونة."],
+ ["كم مكث النبي ﷺ في مرضه؟","12 يومًا","3 أيام","شهرًا","40 يومًا","اثني عشر يومًا."],
+ ["أمر النبي ﷺ في مرضه أن يصلّي بالناس:","أبو بكر","عمر","عليّ","عثمان","فأمر أبا بكر أن يصلّي بالناس."],
+ ["عمر النبي ﷺ عند وفاته:","63 سنة","60 سنة","65 سنة","70 سنة","ثلاثًا وستين عامًا."],
+ ["قُبض النبي ﷺ ضحى يوم الاثنين من ربيع الأول.",true,"صح."]
+]},
+{ t:"المعجزات والخصائص", ic:"🌟", d:"الباب الرابع كاملًا", q:[
+ ["روى حديث انشقاق القمر في المقرر:","ابن مسعود","جابر","أنس","عليّ","ابن مسعود رضي الله عنه."],
+ ["قال ابن مسعود: لقد رأيت جبل ___ من بين فلقتي القمر:","حراء","أُحد","ثور","عرفات","جبل حراء."],
+ ["حنّ الجذع لمّا:","صُنع للنبي ﷺ المنبر","مات النبي ﷺ","قُطع الجذع","سقط المسجد","فلما صُنع له المنبر سمعنا للجذع صوتًا."],
+ ["شُبّه صوت الجذع بصوت:","العِشار (النوق الحوامل)","الرعد","الطفل","الريح","كصوت العشار."],
+ ["سكن الجذع لما:","وضع النبي ﷺ يده عليه","دُفن","قرأ عليه القرآن","احتضنه الصحابة","فوضع يده عليها فسكنت."],
+ ["نبع الماء من بين أصابعه ﷺ يوم:","الحديبية","بدر","تبوك","الخندق","حدّث به جابر يوم الحديبية."],
+ ["«الرَّكْوة» هي:","إناء من جلد","بئر صغيرة","قدح من فخار","قِربة كبيرة","إناء من جلد."],
+ ["معنى «جَهَش الناس نحوه»:","أسرعوا","بكوا","صاحوا","وقفوا","جهش: أسرع."],
+ ["عدد أهل الحديبية كما قال جابر:","1500","1000","100,000","3000","كنّا خمس عشرة مئة."],
+ ["«كنا نسمع تسبيح الطعام وهو يؤكل» قالها:","ابن مسعود","أنس","جابر","أبو هريرة","ابن مسعود."],
+ ["روى تسليم الجبل والشجر على النبي ﷺ بمكة:","عليّ","أبو بكر","ابن عباس","عائشة","عن علي رضي الله عنه."],
+ ["روى حديث كلام الذئب للراعي:","أبو سعيد الخدري","ابن مسعود","جابر","سلمة","أبو سعيد الخدري."],
+ ["قال الذئب: «ألا أخبرك بأعجب من ذلك؟ محمد ﷺ بيثرب…»","يخبر الناس بأنباء ما قد سبق","يشقّ القمر","يكلّم الشجر","يُحيي الموتى","يخبر الناس بأنباء ما قد سبق."],
+ ["شكا البعير للنبي ﷺ أن صاحبه:","يُجيعه ويُدئبه","يضربه","يبيعه","يتركه بلا مأوى","إنه شكا إليّ أنك تجيعه وتُدئبه."],
+ ["«سَراته وذِفراه» معناها:","ظهره وأذنيه","رأسه وعينيه","رقبته وفمه","قدميه","ظهره وأذنيه."],
+ ["تفل النبي ﷺ في عين عليّ يوم خيبر وكانت:","رمداء فبرئت","عمياء فأبصرت","مجروحة","سليمة","فبرئ كأن لم يكن به وجع."],
+ ["روى أن النبي ﷺ سمّى مصارع أهل بدر قبل الغزوة:","عمر","أبو بكر","عليّ","ابن مسعود","يقول عمر رضي الله عنه."],
+ ["قال النبي ﷺ لرجل من فارس: «إن ربي قد قتل ربك» يعني:","كسرى","قيصر","النجاشي","المقوقس","يعني كسرى — رواه أبو بكرة."],
+ ["خصائص النبي ﷺ جاءت في:","4 أوجه","3 أوجه","5 أوجه","وجهين","في أربعة أوجه."],
+ ["مما وجب على النبي ﷺ ولم يجب على أمته:","الوتر / قيام الليل","الوصال في الصوم","أخذ الصدقة","نكاح فوق الأربع","الوتر أو قيام الليل والتهجد."],
+ ["مما حُرّم على النبي ﷺ ولم يحرم على أمته:","أخذ الصدقات","الوصال في الصوم","الوتر","القتال في مكة","وكذلك: الإشارة بعينه، نزع لأمة الحرب قبل اللقاء، قول الشعر والكتابة."],
+ ["«لَأْمة الحرب» حُرّم على النبي ﷺ أن:","ينزعها بعد لبسها قبل لقاء العدو","يلبسها","يصنعها","يبيعها","أن ينزع لأمة الحرب قبل أن يلاقي العدو."],
+ ["مما أُبيح للنبي ﷺ ونُهيت عنه أمته:","الوصال في الصوم","أخذ الصدقة","قول الشعر","الإشارة بالعين","وكذلك: نكاح فوق الأربع، لا ينقض النوم وضوءه، القتال في مكة ساعة."],
+ ["أُبيح للنبي ﷺ القتال في مكة يوم الفتح:","ساعة من نهار","يومًا كاملًا","ثلاثة أيام","أبدًا","ساعة من نهار يوم الفتح."],
+ ["النوم لا ينقض وضوء النبي ﷺ ولو كان مضطجعًا.",true,"صح، من خصائصه."],
+ ["نُصر النبي ﷺ بالرعب مسيرة:","شهر","أسبوع","سنة","يوم","مسيرة شهر قبل اللقاء."],
+ ["أول من تنشقّ عنه الأرض وأول من يقرع باب الجنة:","النبي محمد ﷺ","إبراهيم عليه السلام","آدم عليه السلام","موسى عليه السلام","من خصائصه ﷺ."],
+ ["خُصّ النبي ﷺ بالشفاعة العظمى للأمم.",true,"صح، وأُعطي المقام المحمود."],
+ ["من خصائصه ﷺ: تنام عينه ولا ينام قلبه.",true,"صح، ويرى من وراءه كأنه أمامه."],
+ ["من رآه في المنام على هيئته وصفته فقد رآه حقًا.",true,"صح، فليس للشيطان أن يتمثّل في صورته."],
+ ["تحرم بنات أمهات المؤمنين على المسلمين بسبب حرمة أمهاتهن.",false,"خطأ: لا تحرم بناتهنّ بحرمتهنّ."],
+ ["جُعلت للنبي ﷺ ولأمته الأرض:","مسجدًا وطهورًا","ملكًا","جنة","حِمى","جُعلت له الأرض ولأمته مسجدًا وطهورًا."]
+]}
+];
+
+/* ============ أسئلة إضافية: أكمل الفراغ · رتّب · مقالي ============
+   fill : {type:"fill", q, ans:[إجابات مقبولة], e}
+   order: {type:"order", q, items:[الترتيب الصحيح], e}
+   essay: {type:"essay", q, keys:[[نقطة وبدائلها]...], need:عدد النقاط المطلوبة, model}
+*/
+const F=(q,ans,e)=>({type:"fill",q,ans,e});
+const O=(q,items,e)=>({type:"order",q,items,e});
+const E=(q,keys,need,model)=>({type:"essay",q,keys,need,model});
+const EXTRA = [
+ [ // 1 الاسم والنسب
+  F("النسب الشريف متّفق عليه إلى ____، وما بعده مختلف فيه.",["عدنان"],"والمتفق عليه بعده أنه من ولد إسماعيل."),
+  F("تلتقي آمنة أمّ النبي ﷺ معه في النسب عند ____.",["كلاب"],"آمنة بنت وهب بن عبد مناف بن زهرة بن كلاب."),
+  F("إبراهيم ابن النبي ﷺ أمّه ____ القبطية.",["مارية","ماريه"],"مارية القبطية."),
+  O("رتّب نسب النبي ﷺ من الأقرب إلى الأبعد:",["عبد الله","عبد المطّلب","هاشم","عبد مناف","قُصيّ","كِلاب"],"محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب."),
+  O("أكمل الترتيب بعد كلاب:",["مُرّة","كعب","لؤيّ","غالب","فِهر","مالك"],"…كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك."),
+  E("اكتب نسب النبي ﷺ إلى عدنان.",
+    [["عبد الله"],["عبد المطلب"],["هاشم"],["عبد مناف"],["قصي"],["كلاب"],["مرة"],["كعب"],["لؤي"],["غالب"],["فهر"],["مالك"],["النضر"],["كنانة"],["خزيمة"],["مدركة"],["إلياس"],["مضر"],["نزار"],["معد"],["عدنان"]],21,
+    "محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر بن كنانة بن خزيمة بن مدركة بن إلياس بن مضر بن نزار بن معد بن عدنان."),
+  E("اذكر أبناء النبي ﷺ الذكور والإناث، ومَن منهم مات بعده؟",
+    [["القاسم"],["عبد الله"],["إبراهيم"],["زينب"],["رقية"],["أم كلثوم","كلثوم"],["فاطمة"],["ستة أشهر","6 أشهر","بستة","ست"]],8,
+    "الذكور: القاسم، وعبد الله (الطيب الطاهر)، وإبراهيم (من مارية). الإناث: زينب، ورقية، وأم كلثوم، وفاطمة الزهراء. وكلهم ماتوا قبله إلا فاطمة لحقته بعد ستة أشهر."),
+  E("اذكر خمسة من أسماء النبي ﷺ غير «محمد».",
+    [["أحمد"],["الماحي"],["العاقب"],["الحاشر"],["المقفي"],["الملحمة"],["المرحمة"],["التوبة"]],5,
+    "أحمد، والماحي، والعاقب، والحاشر، والمقفّي، ونبي الملحمة، ونبي المرحمة، ونبي التوبة.")
+ ],
+ [ // 2 الزوجات
+  F("لم يتزوّج النبي ﷺ بِكرًا غير ____.",["عائشة","عايشه"],"عائشة بنت أبي بكر."),
+  F("تُكنّى «أم المساكين» زينب بنت ____.",["خزيمة"],"لكثرة إطعامها المساكين."),
+  F("أمهر النجاشيُّ أمَّ حبيبة ____ دينار.",["400","أربعمائة","أربعمئة","اربع مئة","أربع مائة"],"أربعمئة دينار."),
+  F("وهبت ____ يومها لعائشة لمّا كبرت.",["سودة"],"سودة بنت زمعة."),
+  O("رتّب أول خمس زوجات للنبي ﷺ:",["خديجة","سودة","عائشة","حفصة","أم سلمة"],"الترتيب في المقرر: خديجة، سودة، عائشة، حفصة، أم سلمة، زينب بنت جحش…"),
+  O("رتّب باقي الزوجات بعد أم سلمة:",["زينب بنت جحش","زينب بنت خزيمة","جويرية","صفيّة","أم حبيبة","ميمونة"],"…زينب بنت جحش، زينب بنت خزيمة، جويرية، صفية، رملة (أم حبيبة)، ميمونة."),
+  E("اذكر زوجات النبي ﷺ الإحدى عشرة.",
+    [["خديجة"],["سودة"],["عائشة"],["حفصة"],["أم سلمة","هند"],["جحش"],["خزيمة"],["جويرية"],["صفية"],["أم حبيبة","رملة"],["ميمونة"]],11,
+    "خديجة، سودة، عائشة، حفصة، أم سلمة (هند)، زينب بنت جحش، زينب بنت خزيمة، جويرية، صفية، رملة (أم حبيبة)، ميمونة."),
+  E("تكلّم عن السيدة خديجة رضي الله عنها كما في المقرر.",
+    [["قبل البعثة","قبل بعثته"],["25","خمس وعشرين","خمسة وعشرين"],["لم يتزوج","سواها","غيرها"],["أم ولده","أولاده"],["آمنت","صدقته"],["حكمة"],["مال"]],5,
+    "تزوجها قبل البعثة وهو ابن 25، ولم يتزوج في حياتها غيرها لجلالها، وهي أم ولده، آمنت به وساندته بما وهبها الله من حكمة وسداد رأي ومال."),
+  E("لماذا تزوّج النبي ﷺ زينب بنت جحش؟ وبماذا كانت تفاخر؟",
+    [["زيد"],["التبني","تبنى","متبنى"],["طلق"],["يبطل","إبطال","ليبطل"],["سبع سماوات","فوق سبع"]],4,
+    "كانت زوجة زيد بن حارثة متبنّى النبي ﷺ، فلما طلقها أمر الله نبيه بالزواج منها ليبطل حكم التبني. وكانت تفاخر أن الله زوّجها من فوق سبع سماوات.")
+ ],
+ [ // 3 الخلقية
+  F("بين كتفيه ﷺ خاتم ____.",["النبوة"],"بروز لحمي بحجم بيض الحجلة."),
+  F("كان ﷺ مربوع القامة أقرب إلى ____.",["الطول"],"مربوع القامة أقرب إلى الطول."),
+  F("عنقه ﷺ كإبريق ____ في اللمعان والوضاءة.",["الفضة"],"كإبريق الفضة."),
+  F("«أقنى العِرنين»: العرنين هو ____.",["الأنف"],"أقنى العرنين: مرتفع قصبة الأنف."),
+  E("اشرح معاني: رَجِل الشعر، أشكل العين، أدعج العينين، أزهر اللون.",
+    [["مسترسل"],["جعد"],["حمرة"],["سعة","سواد"],["أبيض"]],5,
+    "رجل الشعر: ليس مسترسلًا ولا جعدًا فيه تثنٍّ خفيف. أشكل العين: في بياضها حمرة. أدعج: فيهما سعة وشدة سواد. أزهر اللون: أبيض مشرب بحمرة."),
+  E("صِف خاتم النبوة.",
+    [["كتفيه","كتفه"],["بروز","لحمي"],["الحجلة","بيض"],["لون","الجسد"]],4,
+    "بين كتفيه، وهو بروز لحمي بحجم بيض الحجلة، لونه كلون سائر الجسد."),
+  E("صِف مشيته ﷺ واشرح معنى التقلّع والتكفّؤ.",
+    [["يرفع"],["الأرض"],["يمسح"],["قوة"],["اتزان"]],4,
+    "مشيته تقلّع وتكفّؤ: يتقلّع = يرفع قدمه عن الأرض ولا يمسح مسحًا، ويتكفّأ = يمشي بقوة واتزان دون اضطراب.")
+ ],
+ [ // 4 الخلقية
+  F("قالت عائشة: كان خُلقه ____.",["القرآن"],"يغضب بغضبه ويرضى برضاه."),
+  F("«أنا النبي لا كذب، أنا ابن ____».",["عبد المطلب"],"قالها يوم حنين."),
+  F("«لا يُلدغ المؤمن من ____ مرتين».",["جحر"],"من الألفاظ التي لم تُسمع من العرب قبله."),
+  F("«إنه لا ينبغي لنبيّ أن تكون له خائنة ____».",["الأعين"],"في قصة عبد الله بن أبي سرح."),
+  E("اذكر ثلاثة ألفاظ قالها النبي ﷺ لم تُسمع من العرب قبله.",
+    [["حتف أنفه","حتف"],["الوطيس"],["يلدغ","جحر"]],3,
+    "مات حتف أنفه — حمي الوطيس — لا يُلدغ المؤمن من جحر مرتين."),
+  E("اذكر موقفًا يدل على شجاعة النبي ﷺ.",
+    [["حنين"],["بغلته","بغلة"],["أبو سفيان بن الحارث","لجامها"],["لا كذب"],["البأس"],["اتقينا"],["علي"]],3,
+    "قال علي: كنا إذا احمرّ البأس اتّقينا برسول الله ﷺ. ويوم حنين لما فرّ الناس أقدم على بغلته وأبو سفيان بن الحارث آخذ بلجامها وهو يقول: أنا النبي لا كذب، أنا ابن عبد المطلب."),
+  E("ما قصة «خائنة الأعين»؟",
+    [["سرح"],["عثمان"],["الفتح"],["بايع","يبايع","بيعته"],["ثلاث"],["أومأت","بعينك","يقتله"]],4,
+    "يوم الفتح جاء عثمان بعبد الله بن أبي سرح ليبايعه، فنظر إليه ثلاثًا يأبى ثم بايعه، وقال: أما كان فيكم رجل رشيد يقتله؟ قالوا: هلّا أومأت إلينا بعينك؟ قال: لا ينبغي لنبي أن تكون له خائنة الأعين."),
+  E("اذكر خمسًا من أخلاق النبي ﷺ.",
+    [["القرآن"],["يغضب"],["أشجع","شجاع"],["أجود","كريم","جود"],["أفصح","جوامع"],["أحلم","حليم"],["تواضع","متواضع"],["حياء","حيي"],["تبسم","بسام"],["رحيم"],["صادق","أصدق"],["أمين"],["تهجد","قيام الليل"],["يعفو","يصفح"],["الهدية"],["المريض"]],5,
+    "خلقه القرآن، لا يغضب لنفسه، أشجع الناس، أجود الناس، أفصح الخلق، أحلم الناس وأشدهم تواضعًا، حييّ، بسّام، رحيم بالمؤمنين، صادق أمين، طويل التهجد، يعفو ويصفح، يقبل الهدية، يعود المريض…")
+ ],
+ [ // 5 المولد إلى البعثة
+  F("وُلد النبي ﷺ عام ____.",["الفيل"],"يوم الاثنين من ربيع الأول عام الفيل."),
+  F("مرضعته من بني سعد: ____ السعدية.",["حليمة"],"حليمة السعدية."),
+  F("غلام خديجة الذي سافر معه للشام اسمه ____.",["ميسرة"],"ميسرة."),
+  F("أصدق النبي ﷺ خديجة ____ بَكْرة.",["20","عشرين","عشرون"],"عشرين بكرة."),
+  O("رتّب هذه الأحداث حسب وقوعها:",["الولادة","الرضاعة في بني سعد","وفاة أمّه","كفالة جدّه","كفالة أبي طالب","الزواج من خديجة","التحكيم في الحجر الأسود"],"ولادة ← بني سعد (4 سنين) ← وفاة أمه (6) ← جده حتى 8 ← أبو طالب ← خديجة (25) ← التحكيم (قبل البعثة بـ5)."),
+  E("اذكر قصة حليمة السعدية مع النبي ﷺ والبركة التي رأتها.",
+    [["يتيم"],["سعد"],["صدرها","امتلأ"],["ولدها"],["بركة","البركات"],["أربع","4"],["ماشيتها","مركوبتها","دابتها"]],5,
+    "أعرضت المرضعات عنه لأنه يتيم، فرضيت به حليمة كي لا ترجع فارغة، فامتلأ صدرها فأرضعته وأرضعت ولدها، ونزلت البركة على مركوبتها وماشيتها ودارها، فاستبقته بعد العامين، فمكث في بني سعد أربعة أعوام."),
+  E("كيف حلّ النبي ﷺ مشكلة وضع الحجر الأسود؟",
+    [["السيل"],["اختلفوا","تنافسوا","تنازعوا"],["الصفا"],["الأمين"],["رداء"],["قبيلة","طرفه","بطرفه"],["بيديه","وضعه"],["خمس","5"]],5,
+    "هدم السيل الكعبة فأعادت قريش بناءها، واختلفوا فيمن يرفع الحجر، فارتضوا أول داخل من باب الصفا فكان محمدًا، فقالوا: هذا الأمين. بسط رداءً وأمر كل قبيلة أن تأخذ بطرفه، ثم وضعه بيديه، وكان قبل البعثة بخمسة أعوام."),
+  E("اذكر إرهاصات النبوة.",
+    [["الشجر","الحجر"],["يسلم"],["عورته"],["ملك","نودي"],["الرؤيا"],["فلق الصبح"]],4,
+    "1) يسمع الشجر والحجر يسلم عليه. 2) ناداه ملك أن يستر عورته عند بناء الكعبة. 3) الرؤيا الصادقة كفلق الصبح.")
+ ],
+ [ // 6 البعثة والدعوة
+  F("﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي ____﴾",["خلق"],"أول ما نزل في غار حراء."),
+  F("قال ورقة: هذا الناموس الذي أُنزل على ____.",["موسى"],"ورقة بن نوفل ابن عم خديجة."),
+  F("أكلت صحيفة المقاطعة ____ ولم يبقَ منها إلا ذكر الله.",["الأرضة"],"الأرضة."),
+  F("أسلم الجنّ لمّا مرّوا بالنبي ﷺ في منطقة ____.",["نخلة"],"في طريق العودة من الطائف."),
+  O("رتّب أحداث مكة حسب وقوعها:",["نزول الوحي","الدعوة السرية","الهجرة إلى الحبشة","حصار الشِّعب","عام الحزن","الإسراء والمعراج","بيعة العقبة الثانية"],"وحي ← سري 3 سنين ← الحبشة (سنة 5) ← الشعب 3 سنين ← عام الحزن ← الإسراء (سنة 10) ← العقبة."),
+  E("بماذا ثبّتت خديجة النبي ﷺ بعد نزول الوحي؟",
+    [["لا يخزيك"],["الرحم"],["الكل"],["المعدوم"],["الضيف"],["نوائب"]],5,
+    "كلا والله لا يخزيك الله أبدًا: إنك لتصل الرحم، وتحمل الكَلّ، وتكسب المعدوم، وتقري الضيف، وتعين على نوائب الحق."),
+  E("اكتب عن الهجرة إلى الحبشة.",
+    [["أول هجرة"],["لا يظلم"],["12","اثنا عشر","اثني عشر"],["خمس","5"],["رجب"],["مئة","مائة","100"],["جعفر"],["النجاشي"],["أسلم"]],6,
+    "أول هجرة في الإسلام، لأن فيها ملكًا لا يُظلم عنده أحد. خرج 12 رجلًا و5 نساء في رجب سنة 5 من البعثة، ثم رجعوا لإشاعة إسلام قريش، ثم هاجر 100 في الهجرة الثانية، وأسمع جعفر النجاشيَّ القرآن فأسلم وأبى تسليمهم."),
+  E("قارن بين بيعة العقبة الأولى والثانية.",
+    [["12","اثنا عشر","اثني عشر"],["النساء"],["لا قتال"],["مصعب"],["سبعين","سبعون","70"],["امرأتان","امرأتين"],["القتال"],["الجنة"]],6,
+    "الأولى: 12 رجلًا، بيعة لا قتال فيها (بيعة النساء)، وأرسل معهم مصعب بن عمير وعمرو بن أم مكتوم. الثانية: أكثر من 70 رجلًا وامرأتان سرًّا، بايعوه على القتال، ووعدهم بالجنة."),
+  E("ماذا حدث في رحلة النبي ﷺ إلى الطائف؟",
+    [["ثقيف"],["سفهاء"],["حائط","بستان"],["عنب"],["غلام"],["نصراني"],["قبل"],["الجن"]],5,
+    "بعد عام الحزن خرج إلى ثقيف يطلب النصرة فردوه وسلطوا عليه سفهاءهم، فاحتمى بحائط فيه عنب ودعا ربه، فجاءه غلام نصراني بقطف عنب، فلما عرف أنه نبي قبّل رأسه ويديه. وفي العودة أسلم نفر من الجن بنخلة.")
+ ],
+ [ // 7 الهجرة 1–5
+  F("أول مسجد بُني في الإسلام مسجد ____.",["قباء"],"بناه في قباء."),
+  F("شُرع الأذان برؤيا رآها الصحابي ____.",["عبد الله بن زيد"],"عبد الله بن زيد."),
+  F("أشار على النبي ﷺ في بدر الحُباب بن ____.",["المنذر"],"الحباب بن المنذر."),
+  F("صلّى المسلمون إلى بيت المقدس ____ شهرًا.",["16","ستة عشر","ستة عشرة"],"ستة عشر شهرًا."),
+  O("رتّب الغزوات حسب وقوعها:",["الأبواء","بدر الكبرى","أُحد","بني النضير","الخندق","بني قريظة"],"الأبواء (2) ← بدر (2) ← أحد (3) ← بني النضير (4) ← الخندق (5) ← بني قريظة (5)."),
+  E("اذكر تدابير النبي ﷺ في الهجرة (الأخذ بالأسباب).",
+    [["أبو بكر","أبا بكر","الصديق"],["علي","عليا"],["دليل","دالا"],["طريق"],["عامر"],["أسماء"],["عبد الله","خبر"]],5,
+    "أخّر الصديق ليكون رفيقه، أخلف عليًّا في مكانه، اتخذ دليلًا ماهرًا، سلك طريقًا غير معتاد، عامر بن فهيرة يرعى الغنم ويضلل الأثر، أسماء للطعام، وعبد الله بن أبي بكر بخبر قريش."),
+  E("اذكر أحداث السنة الأولى من الهجرة.",
+    [["المسجد"],["المؤاخاة","آخى"],["الوثيقة"],["الأذان"]],4,
+    "بناء المسجد النبوي، المؤاخاة بين المهاجرين والأنصار، الوثيقة مع اليهود، تشريع الأذان."),
+  E("تكلّم عن غزوة بدر الكبرى.",
+    [["300","ثلاثمئة","ثلاثمائة"],["عير","أبي سفيان"],["ألف","1000"],["الحباب"],["الدعاء","مناشدة"],["القليب"],["منتصرين","انتصر","نصر"]],5,
+    "خرج المسلمون 300 رجل لعير أبي سفيان، فلقوا جيش مكة 1000 مقاتل، أشار الحباب بن المنذر، وألحّ النبي في الدعاء، فقُتل سادات مكة إلا أبا سفيان وأُلقوا في القليب، ورجع المسلمون منتصرين."),
+  E("لماذا انهزم المسلمون في أُحد بعد أن انتصروا؟",
+    [["الرماة"],["تركوا","مواقعهم"],["خالد"],["التف","جبل"]],3,
+    "لأن الرماة تركوا مواقعهم، فالتف خالد بن الوليد حول جبل الرماة وهجم على المسلمين."),
+  E("تكلّم عن غزوة الخندق.",
+    [["النضير"],["عشرة آلاف","10000","10,000"],["أبي سفيان","أبو سفيان"],["حفر","الخندق"],["قريظة"],["نعيم"],["ريح"],["الشام","العراق"]],5,
+    "ألّب يهود بني النضير القبائل فجاؤوا بعشرة آلاف بقيادة أبي سفيان، فحفر المسلمون الخندق وبشّرهم النبي بفتح الشام والعراق، ونقضت قريظة العهد، ففرّج الله بنعيم بن مسعود وبالريح.")
+ ],
+ [ // 8 السنوات 6–11
+  F("مفاوض قريش في الحديبية سُهيل بن ____.",["عمرو"],"سهيل بن عمرو."),
+  F("قتل الأسود العنسيَّ الصحابيُّ فيروز ____.",["الديلمي"],"فيروز الديلمي."),
+  F("تُوفّي النبي ﷺ وعمره ____ عامًا.",["63","ثلاث وستين","ثلاثة وستين","ثلاثا وستين"],"ثلاثًا وستين."),
+  F("جيش فتح مكة قوامه ____ آلاف.",["8","ثمانية","ثمان","8000"],"ثمانية آلاف رجل."),
+  O("رتّب حمَلة الراية في مؤتة:",["زيد بن حارثة","جعفر","عبد الله بن رواحة","خالد بن الوليد"],"زيد ← جعفر ← ابن رواحة ← خالد."),
+  O("رتّب الأحداث حسب وقوعها:",["صلح الحديبية","فتح خيبر","غزوة مؤتة","فتح مكة","غزوة حنين","غزوة تبوك","حجة الوداع"],"الحديبية (6) ← خيبر (7) ← مؤتة، الفتح، حنين (8) ← تبوك (9) ← حجة الوداع (10)."),
+  E("اذكر بنود صلح الحديبية.",
+    [["يرجع","العام القادم","يعتمروا"],["عشر","10"],["من أتى المشركين","يأتي المشركين","المشركين"],["يرد","ردوه"],["حلف"]],4,
+    "1) يرجع المسلمون هذا العام ويعتمرون العام القادم. 2) وقف القتال 10 سنين. 3) من أتى المشركين من المسلمين لا يُرد. 4) من أتى المسلمين من المشركين بغير إذن أهله يُرد. 5) من شاء دخل في حلف النبي أو حلف قريش."),
+  E("ما سبب فتح مكة؟ وكيف دخلها النبي ﷺ؟",
+    [["بكر"],["خزاعة"],["نقض"],["ثمانية آلاف","8000"],["رمضان"],["مطأطئ","تواضع"],["الأصنام"]],5,
+    "نقضت بنو بكر (حلف قريش) العهد واعتدوا على خزاعة (حلف المسلمين)، فخرج النبي بـ8000 في رمضان سنة 8 هـ، ودخل مكة مطأطئًا رأسه تواضعًا لله، وهدم الأصنام."),
+  E("اذكر أحداث مرض النبي ﷺ ووفاته.",
+    [["ميمونة"],["سم","الشاة"],["عائشة"],["اثني عشر","12","اثنا عشر"],["أبا بكر","أبو بكر"],["الاثنين"],["ربيع"],["63","ثلاثا وستين","ثلاث وستين"]],6,
+    "بدأه الوجع في بيت ميمونة من أثر السم، وتمرّض في بيت عائشة 12 يومًا، وأمر أبا بكر أن يصلي بالناس، وقُبض ضحى الاثنين من ربيع الأول وعمره 63.")
+ ],
+ [ // 9 المعجزات والخصائص
+  F("نُصر النبي ﷺ بالرعب مسيرة ____.",["شهر"],"قبل اللقاء."),
+  F("قال جابر يوم الحديبية: كنا خمس عشرة ____.",["مئة","مائة","ميه"],"أي 1500."),
+  F("قال الراعي عن البعير: شكا أنك تُجيعه و____.",["تدئبه","تدئبة","تتعبه"],"تجيعه وتدئبه (تتعبه)."),
+  E("اذكر خمسًا من معجزات النبي ﷺ.",
+    [["القرآن"],["القمر"],["الإسراء"],["الجذع"],["الماء"],["تسبيح"],["الشجر","الحجر"],["الذئب"],["البعير"],["عين علي","تفل"],["مصارع","بدر"],["كسرى"]],5,
+    "القرآن، انشقاق القمر، الإسراء والمعراج، حنين الجذع، نبع الماء، تسبيح الطعام، تسليم الشجر والحجر، كلام الذئب، شكوى البعير، التفل في عين علي، تسمية مصارع بدر، الإخبار بقتل كسرى."),
+  E("اذكر أوجه خصائص النبي ﷺ الأربعة مع مثال لكل وجه.",
+    [["وجب","واجب","أوجب"],["الوتر","قيام الليل","التهجد"],["حرم","حرّم"],["الصدقات","الصدقة","الشعر","الكتابة","لأمة","الإشارة"],["أباح","أبيح","مباح"],["الوصال","الأربع","النوم","القتال"],["الشفاعة","خاتم","الرعب","مسجدا","سيد ولد آدم"]],6,
+    "1) واجب عليه: الوتر/قيام الليل. 2) حرام عليه: أخذ الصدقات، الشعر والكتابة، نزع لأمة الحرب، الإشارة بالعين. 3) مباح له: الوصال، فوق الأربع، لا ينقض النوم وضوءه، القتال في مكة ساعة. 4) خصائص أخرى: الشفاعة العظمى، خاتم الأنبياء، نُصر بالرعب…"),
+  E("اذكر قصة حنين الجذع.",
+    [["جذع"],["يخطب"],["المنبر"],["صوت"],["العشار"],["يده"],["سكن","سكنت"]],5,
+    "كان المسجد مسقوفًا على جذوع نخل، وكان يخطب عند جذع، فلما صُنع له المنبر سمعوا للجذع صوتًا كصوت العشار، حتى وضع النبي يده عليه فسكن.")
+ ]
+];
+EXTRA.forEach((arr,i)=>arr.forEach(x=>LEVELS[i].q.push(x)));
+
+const FINAL = { t:"الاختبار الشامل", ic:"🏆", d:"30 سؤال عشوائي من المقرر كله", final:true };
+const ALL = LEVELS.concat([FINAL]);
+const PASS = 70, QTIME = 30, FINAL_N = 30, FINAL_QTIME = 25;
+
+/* ===================== الحالة ===================== */
+const KEY = "sira_quiz_ibrahim_v1";
+let S = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {name:"",lv:{}}; }catch(e){ return {name:"",lv:{}}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on")); $(id).classList.add("on"); window.scrollTo(0,0); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function fmt(sec){ sec=Math.round(sec); const m=Math.floor(sec/60), s=sec%60; return m+":"+String(s).padStart(2,"0"); }
+function starsFor(p){ return p>=90?3:p>=80?2:p>=PASS?1:0; }
+function unlocked(i){ return i===0 || (S.lv[i-1] && S.lv[i-1].best>=PASS); }
+function allDone(){ return ALL.every((_,i)=>S.lv[i] && S.lv[i].best>=PASS); }
+
+/* ===================== الشاشة الرئيسية ===================== */
+function renderHome(){
+  $("hello").textContent = "أهلًا " + (S.name||"") + " 👋";
+  let stars=0, done=0;
+  const box=$("levels"); box.innerHTML="";
+  ALL.forEach((L,i)=>{
+    const r=S.lv[i]; const st=r?r.stars:0; stars+=st; if(r && r.best>=PASS) done++;
+    const lock=!unlocked(i);
+    const n = L.final ? FINAL_N : L.q.length;
+    const b=document.createElement("button");
+    b.className="lvl"+(r&&r.best>=PASS?" done":"")+(lock?" locked":"")+(L.final?" final":"");
+    b.innerHTML=`<div class="ic">${lock?"🔒":L.ic}</div>
+      <div class="tx"><b>المستوى ${i+1}: ${L.t}</b><small>${L.d} · ${n} سؤال${r?` · أفضل نتيجة ${r.best}٪`:""}</small></div>
+      <div class="st">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>`;
+    b.onclick=()=>{ if(lock){ dlg("🔒 لازم تنجح في المستوى اللي قبله الأول (70٪)"); return; } startLevel(i); };
+    box.appendChild(b);
+  });
+  $("starsPill").textContent="⭐ "+stars+" من "+(ALL.length*3);
+  $("progTxt").textContent=done+" من "+ALL.length+" مستويات";
+  $("progBar").style.width=(done/ALL.length*100)+"%";
+  $("certBtn").style.display = allDone() ? "block" : "none";
+}
+
+/* ===================== الاختبار ===================== */
+let Q=null;
+const TYPE_LBL={mcq:"اختيار من متعدد",tf:"صح أم خطأ",fill:"أكمل الفراغ ✏️",order:"رتّب 🔢",essay:"سؤال مقالي ✍️"};
+const TIMES={fill:45, order:75, essay:180};
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function norm(s){
+  return String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/(\d)[,٬،.](?=\d)/g,"$1")
+    .replace(/[ً-ٰٟـ]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^ء-ي0-9a-z ]/gi," ").replace(/\s+/g," ").trim().replace(/(^| )([وبلف]?)عبد /g,"$1$2عبد");
+}
+const PRE=["","و","ب","ل","ف","ك","ال","وال","بال","فال","كال","لل"], SUF=["","ا","ه","ها","هم","ي","ين","ون","ات","ان","يه","وا","ت","يا"];
+function hasKey(N,k){
+  let K=norm(k); if(!K) return false;
+  if(K.startsWith("ال") && K.length>4) K=K.slice(2);
+  const pad=" "+N+" ";
+  const suf = K.replace(/ /g,"").length<=3 ? ["","ا"] : SUF;
+  return PRE.some(p=>suf.some(s=>pad.includes(" "+p+K+s+" ")));
+}
+function conv(it){
+  if(!Array.isArray(it)) return Object.assign({}, it);
+  if(typeof it[1]==="boolean") return {type:"tf", q:it[0], opts:["صح","خطأ"], ans:it[1]?"صح":"خطأ", e:it[2]};
+  return {type:"mcq", q:it[0], opts:shuffle([it[1],it[2],it[3],it[4]]), ans:it[1], e:it[5]};
+}
+function buildQuestions(i){
+  if(ALL[i].final){
+    const all=LEVELS.flatMap(L=>L.q).map(conv);
+    const ess=shuffle(all.filter(x=>x.type==="essay")).slice(0,3);
+    const mid=shuffle(all.filter(x=>x.type==="fill"||x.type==="order")).slice(0,5);
+    const mc=shuffle(all.filter(x=>x.type==="mcq"||x.type==="tf")).slice(0,FINAL_N-ess.length-mid.length);
+    return shuffle(mc.concat(mid,ess));
+  }
+  return shuffle(ALL[i].q).map(conv);
+}
+function startLevel(i){
+  Q={lvl:i, list:buildQuestions(i), idx:0, correct:0, wrong:[], t0:Date.now(), timer:null, clock:null, done:false};
+  $("qLvl").textContent="المستوى "+(i+1)+": "+ALL[i].t;
+  clearInterval(Q.clock);
+  Q.clock=setInterval(()=>{ $("qTotal").textContent="⏱️ "+fmt((Date.now()-Q.t0)/1000); },500);
+  show("s-quiz"); renderQ();
+}
+function renderQ(){
+  const it=Q.list[Q.idx];
+  $("qNum").textContent="سؤال "+(Q.idx+1)+" من "+Q.list.length;
+  $("qBar").style.width=(Q.idx/Q.list.length*100)+"%";
+  $("qType").textContent=TYPE_LBL[it.type];
+  $("qText").textContent=it.q;
+  const o=$("opts"); o.innerHTML=""; o.className="opts"+(it.type==="tf"?" tf":"");
+  $("fb").className="fb"; $("nextBtn").style.display="none"; Q.done=false;
+  if(it.type==="mcq"||it.type==="tf"){
+    it.opts.forEach(t=>{ const b=document.createElement("button"); b.className="opt"; b.textContent=t; b.onclick=()=>answerChoice(t); o.appendChild(b); });
+    Q.onTimeout=()=>answerChoice(null);
+  } else if(it.type==="fill"){
+    o.innerHTML=`<input class="t" id="fillIn" autocomplete="off" placeholder="اكتب الكلمة الناقصة"><button class="btn" id="fillBtn">تأكيد الإجابة</button>`;
+    const inp=$("fillIn"); inp.focus();
+    inp.onkeydown=e=>{ if(e.key==="Enter") answerFill(); };
+    $("fillBtn").onclick=answerFill; Q.onTimeout=answerFill;
+  } else if(it.type==="essay"){
+    o.innerHTML=`<textarea class="t" id="essIn" placeholder="اكتب إجابتك هنا بالتفصيل…"></textarea><div class="cnt" id="essCnt">0 كلمة</div><button class="btn" id="essBtn">تسليم وتصحيح الإجابة</button>`;
+    const ta=$("essIn"); ta.oninput=()=>{ const w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0; $("essCnt").textContent=w+" كلمة"; };
+    $("essBtn").onclick=answerEssay; Q.onTimeout=answerEssay;
+  } else if(it.type==="order"){
+    Q.picked=[]; Q.pool=shuffle(it.items);
+    if(Q.pool.join("|")===it.items.join("|")) Q.pool=Q.pool.slice().reverse();
+    o.innerHTML=`<div class="olbl">اضغط على العناصر بالترتيب الصحيح (واضغط على أي عنصر فوق عشان ترجّعه):</div><div class="ozone" id="oAns"></div><div class="ozone pool" id="oPool"></div><button class="btn" id="ordBtn" disabled>تأكيد الترتيب</button>`;
+    drawOrder(); $("ordBtn").onclick=answerOrder; Q.onTimeout=answerOrder;
+  }
+  startTimer(it.type==="mcq"||it.type==="tf" ? (ALL[Q.lvl].final?FINAL_QTIME:QTIME) : TIMES[it.type]);
+}
+function drawOrder(){
+  const a=$("oAns"), p=$("oPool"); a.innerHTML=""; p.innerHTML="";
+  Q.picked.forEach((t,k)=>{ const b=document.createElement("button"); b.className="chip"; b.innerHTML="<i>"+(k+1)+"</i>"+esc(t);
+    b.onclick=()=>{ if(Q.done) return; Q.picked.splice(k,1); Q.pool.push(t); drawOrder(); }; a.appendChild(b); });
+  Q.pool.forEach((t,k)=>{ const b=document.createElement("button"); b.className="chip"; b.textContent=t;
+    b.onclick=()=>{ if(Q.done) return; Q.pool.splice(k,1); Q.picked.push(t); drawOrder(); }; p.appendChild(b); });
+  if(!Q.pool.length) p.innerHTML='<span class="note">✔ رتّبت كل العناصر</span>';
+  $("ordBtn").disabled=!!Q.pool.length;
+}
+function startTimer(sec){
+  clearInterval(Q.timer); let left=sec; const arc=$("tArc"), C=144.5;
+  const draw=()=>{ $("tNum").textContent=left; arc.style.strokeDashoffset=C*(1-left/sec); arc.style.stroke = left<=5?"#c0392b":left<=10?"#a8741a":"#0f6e5c"; };
+  draw();
+  Q.timer=setInterval(()=>{ left--; draw(); if(left<=0){ clearInterval(Q.timer); Q.timedOut=true; Q.onTimeout(); } },1000);
+}
+function settle(points, html, your, ans){
+  if(Q.done) return; Q.done=true; clearInterval(Q.timer);
+  const it=Q.list[Q.idx]; points=Math.round(points*100)/100;
+  Q.correct+=points;
+  if(points<1) Q.wrong.push({q:it.q, your, ans, pts:points});
+  const cls = points>=1?"ok":points>0?"mid":"bad";
+  const head = Q.timedOut&&points<1 ? "<b>⏰ الوقت خلص!</b>" : points>=1?"<b>✅ إجابة صحيحة!</b>":points>0?"<b>🟡 إجابة جزئية</b>":"<b>❌ إجابة غلط</b>";
+  Q.timedOut=false;
+  const fb=$("fb"); fb.className="fb on "+cls; fb.innerHTML=head+html;
+  $("nextBtn").textContent = Q.idx===Q.list.length-1 ? "عرض النتيجة 🏁" : "التالي ←";
+  $("nextBtn").style.display="block"; $("nextBtn").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function answerChoice(t){
+  if(Q.done) return;
+  const it=Q.list[Q.idx], ok=t===it.ans;
+  document.querySelectorAll("#opts .opt").forEach(b=>{ b.disabled=true; if(b.textContent===it.ans) b.classList.add("ok"); else if(b.textContent===t) b.classList.add("bad"); });
+  settle(ok?1:0, (ok?"":"الإجابة الصحيحة: <b style='display:inline'>"+esc(it.ans)+"</b><br>")+"📌 "+esc(it.e), t===null?"(الوقت خلص)":t, it.ans);
+}
+function answerFill(){
+  if(Q.done) return;
+  const it=Q.list[Q.idx], raw=$("fillIn").value.trim(), U=norm(raw);
+  const ok = !!U && it.ans.some(a=>U===norm(a) || hasKey(U,a));
+  $("fillIn").disabled=true; $("fillBtn").style.display="none";
+  $("fillIn").style.borderColor = ok?"var(--ok)":"var(--bad)";
+  settle(ok?1:0, (ok?"":"الإجابة الصحيحة: <b style='display:inline'>"+esc(it.ans[0])+"</b><br>")+"📌 "+esc(it.e), raw||"(فاضي)", it.ans[0]);
+}
+function answerOrder(){
+  if(Q.done) return;
+  const it=Q.list[Q.idx], ok = Q.picked.join("|")===it.items.join("|");
+  document.querySelectorAll("#opts .chip").forEach(b=>b.disabled=true); $("ordBtn").style.display="none";
+  const right = "<ol style='margin:4px 0;padding-right:22px'>"+it.items.map((t,k)=>"<li>"+esc(t)+(Q.picked[k]===t?" ✅":Q.picked[k]?" ❌":"")+"</li>").join("")+"</ol>";
+  settle(ok?1:0, (ok?"":"الترتيب الصحيح:")+right+"📌 "+esc(it.e), Q.picked.join(" ← ")||"(لم يكتمل)", it.items.join(" ← "));
+}
+function answerEssay(){
+  if(Q.done) return;
+  const it=Q.list[Q.idx], raw=$("essIn").value.trim(), N=norm(raw);
+  const hits=it.keys.map(alts=>alts.some(a=>hasKey(N,a)));
+  const got=hits.filter(Boolean).length, need=Math.min(it.need||it.keys.length, it.keys.length);
+  const pts=Math.min(got,need)/need;
+  $("essIn").disabled=true; $("essBtn").style.display="none";
+  const list="<ul class='kp'>"+it.keys.map((alts,k)=>"<li>"+(hits[k]?"✅ ":"⬜ ")+esc(alts[0])+"</li>").join("")+"</ul>";
+  const html = "درجتك في السؤال: <b style='display:inline'>"+Math.round(pts*100)+"٪</b> — ذكرت "+Math.min(got,need)+" من "+need+" نقاط مطلوبة"+
+    (need<it.keys.length?" (أي "+need+" من النقاط دي تكفي)":"")+list+"<div class='model'><b>📝 الإجابة النموذجية:</b>"+esc(it.model)+"</div>";
+  settle(pts, html, raw?raw.slice(0,80)+(raw.length>80?"…":""):"(فاضي)", it.model.slice(0,100)+"…");
+}
+$("nextBtn").onclick=()=>{ Q.idx++; if(Q.idx<Q.list.length) renderQ(); else finish(); };
+function quitLevel(){ clearInterval(Q.timer); clearInterval(Q.clock); Q.done=true; renderHome(); show("s-home"); }
+$("quitBtn").onclick=()=>dlg("هتخرج من المستوى ومش هتتحسب النتيجة. متأكد؟", quitLevel, "أيوه، اخرج");
+/* in-app dialog (instead of alert/confirm, which some viewers and phones block) */
+function dlg(msg, onYes, yesTxt){
+  const m=$("dlg"); $("dlgMsg").textContent=msg;
+  $("dlgYes").textContent = onYes ? (yesTxt||"تأكيد") : "تمام";
+  $("dlgNo").style.display = onYes ? "block" : "none";
+  m.classList.add("on");
+  $("dlgYes").onclick=()=>{ m.classList.remove("on"); if(onYes) onYes(); };
+  $("dlgNo").onclick=()=>m.classList.remove("on");
+}
+/* Android back button */
+window.appBack=function(){
+  if($("dlg").classList.contains("on")){ $("dlg").classList.remove("on"); return true; }
+  const on=document.querySelector(".screen.on").id;
+  if(on==="s-quiz"){ $("quitBtn").click(); return true; }
+  if(on==="s-home"||on==="s-intro") return false;
+  renderHome(); show("s-home"); return true;
+};
+
+function finish(){
+  clearInterval(Q.timer); clearInterval(Q.clock);
+  Q.correct=Math.round(Q.correct*10)/10;
+  const n=Q.list.length, pct=Math.round(Q.correct/n*100), secs=Math.round((Date.now()-Q.t0)/1000), st=starsFor(pct);
+  const prev=S.lv[Q.lvl];
+  if(!prev || pct>prev.best || (pct===prev.best && secs<prev.time)) S.lv[Q.lvl]={best:pct, stars:st, time:secs, correct:Q.correct, total:n};
+  save();
+  const pass=pct>=PASS;
+  $("rEmoji").textContent = pct===100?"🏆":pass?"🎉":"💪";
+  $("rScore").textContent = pct+"٪";
+  $("rStars").textContent = "⭐".repeat(st)+"☆".repeat(3-st);
+  $("rMsg").textContent = pct===100?"ممتاز! العلامة الكاملة 👏":pass?"نجحت في المستوى، برافو!":"محتاج تراجع شوية وتعيد المستوى (المطلوب 70٪)";
+  $("rCorrect").textContent=Q.correct; $("rWrong").textContent=Math.round((n-Q.correct)*10)/10; $("rTime").textContent=fmt(secs);
+  const rv=$("rReview"); rv.innerHTML="";
+  if(!Q.wrong.length){ $("rReviewCard").style.display="none"; }
+  else { $("rReviewCard").style.display="block";
+    Q.wrong.forEach(w=>{ const d=document.createElement("div"); d.className="r";
+      d.innerHTML=`<div>${esc(w.q)}${w.pts>0?` <span class="note">(درجة جزئية ${Math.round(w.pts*100)}٪)</span>`:""}</div><div>إجابتك: <span class="x">${esc(w.your)}</span> · الصح: <span class="c">${esc(w.ans)}</span></div>`; rv.appendChild(d); }); }
+  const isLast = Q.lvl===ALL.length-1;
+  const nb=$("rNext");
+  if(allDone()){ nb.textContent="🎓 استلم شهادتك"; nb.className="btn gold"; nb.style.display="block"; nb.onclick=openCert; }
+  else if(pass && !isLast){ nb.textContent="المستوى التالي ←"; nb.className="btn"; nb.style.display="block"; nb.onclick=()=>startLevel(Q.lvl+1); }
+  else nb.style.display="none";
+  show("s-result");
+}
+$("rRetry").onclick=()=>startLevel(Q.lvl);
+$("rHome").onclick=()=>{ renderHome(); show("s-home"); };
+
+/* ===================== الشهادة ===================== */
+function openCert(){
+  if(!S.certId){ S.certId = "SIRA-" + Date.now().toString(36).toUpperCase().slice(-6); S.certDate = new Date().toISOString(); save(); }
+  drawCert(); show("s-cert");
+}
+function drawCert(){
+  const c=$("cv"), x=c.getContext("2d"), W=c.width, H=c.height;
+  let correct=0,total=0,time=0,stars=0;
+  ALL.forEach((_,i)=>{ const r=S.lv[i]; if(r){ correct+=r.correct; total+=r.total; time+=r.time; stars+=r.stars; } });
+  const pct = total?Math.round(correct/total*100):0;
+  const grade = pct>=95?"امتياز مع مرتبة الشرف":pct>=85?"امتياز":pct>=75?"جيد جدًا":"جيد";
+  // background
+  x.fillStyle="#fdfaf2"; x.fillRect(0,0,W,H);
+  // watermark
+  x.save(); x.globalAlpha=.05; x.fillStyle="#0f6e5c"; x.font="700 34px Tahoma"; x.textAlign="center"; x.direction="rtl";
+  for(let yy=-200; yy<H+300; yy+=180) for(let xx=-200; xx<W+300; xx+=420){ x.save(); x.translate(xx+(yy/180%2?210:0),yy); x.rotate(-Math.PI/6); x.fillText("إعداد: إبراهيم أحمد",0,0); x.restore(); }
+  x.restore();
+  // borders
+  x.strokeStyle="#0f6e5c"; x.lineWidth=18; x.strokeRect(30,30,W-60,H-60);
+  x.strokeStyle="#a8741a"; x.lineWidth=4; x.strokeRect(62,62,W-124,H-124);
+  x.strokeStyle="#a8741a"; x.lineWidth=1.5; x.strokeRect(74,74,W-148,H-148);
+  // corners
+  x.fillStyle="#a8741a"; [[74,74],[W-74,74],[74,H-74],[W-74,H-74]].forEach(([a,b])=>{ x.beginPath(); x.arc(a,b,14,0,Math.PI*2); x.fill(); });
+  x.textAlign="center"; x.direction="rtl";
+  const T=(t,y,f,col)=>{ x.font=f; x.fillStyle=col||"#1f2328"; x.fillText(t,W/2,y); };
+  T("🎓",190,"90px 'Segoe UI Emoji',sans-serif");
+  T("شهادة إتمام",300,"800 86px Tahoma","#0f6e5c");
+  T("اختبارات مقرر السيرة النبوية",370,"700 40px Tahoma","#a8741a");
+  T("يُشهد بأنّ",455,"400 36px Tahoma","#66707a");
+  T(S.name||"—",555,"800 78px Tahoma","#1f2328");
+  x.strokeStyle="#a8741a"; x.lineWidth=2; x.beginPath(); x.moveTo(W/2-360,590); x.lineTo(W/2+360,590); x.stroke();
+  T("قد أتمّ بنجاح جميع مستويات اختبار مقرّر السيرة النبوية ("+ALL.length+" مستويات)",660,"400 36px Tahoma","#1f2328");
+  T("بتقدير: "+grade,725,"800 44px Tahoma","#0f6e5c");
+  // stats boxes
+  const boxes=[["النسبة الإجمالية",pct+"٪"],["النجوم","⭐ "+stars+" من "+ALL.length*3],["الوقت الكلي",fmt(time)],["الإجابات الصحيحة",Math.round(correct)+" من "+total]];
+  const bw=290,bh=110,gap=30,startX=W/2+(bw*2+gap*1.5);
+  boxes.forEach((bx,i)=>{ const cx=startX - i*(bw+gap) - bw; const y=775;
+    x.fillStyle="#e3f1ed"; roundRect(x,cx,y,bw,bh,18); x.fill();
+    x.textAlign="center"; x.fillStyle="#66707a"; x.font="400 26px Tahoma"; x.fillText(bx[0],cx+bw/2,y+40);
+    x.fillStyle="#0f6e5c"; x.font="800 36px Tahoma"; x.fillText(bx[1],cx+bw/2,y+88); });
+  // footer
+  const d=new Date(S.certDate||Date.now());
+  const ds=d.toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+  x.textAlign="right"; x.fillStyle="#1f2328"; x.font="400 28px Tahoma";
+  x.fillText("التاريخ: "+ds, W-150, 975);
+  x.fillText("رقم الشهادة: "+S.certId, W-150, 1018);
+  x.textAlign="left"; x.fillStyle="#66707a"; x.font="400 26px Tahoma"; x.fillText("إعداد وتصميم", 150, 960);
+  x.fillStyle="#a8741a"; x.font="italic 800 46px Tahoma"; x.fillText("إبراهيم أحمد", 150, 1015);
+  x.strokeStyle="#a8741a"; x.lineWidth=2; x.beginPath(); x.moveTo(150,1032); x.lineTo(440,1032); x.stroke();
+  x.textAlign="center"; x.fillStyle="#66707a"; x.font="400 24px Tahoma"; x.fillText("﴿ لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ ﴾", W/2, 1015);
+}
+function roundRect(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+$("dlBtn").onclick=()=>{
+  if(window.Android && Android.saveImage){ const ok=Android.saveImage($("cv").toDataURL("image/png").split(",")[1], "شهادة_السيرة_"+(S.name||"").replace(/\s+/g,"_")+".png");
+    dlg(ok?"✅ اتحفظت الشهادة في الصور (Pictures)":"❌ معرفتش أحفظ الشهادة، جرّب تاني"); return; }
+  const a=document.createElement("a"); a.download="شهادة_السيرة_"+(S.name||"").replace(/\s+/g,"_")+".png"; a.href=$("cv").toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove(); };
+$("certHome").onclick=()=>{ renderHome(); show("s-home"); };
+$("certBtn").onclick=openCert;
+
+/* ===================== البداية ===================== */
+$("nm").value=S.name||"";
+$("startBtn").onclick=()=>{ const v=$("nm").value.trim(); if(v.length<2){ dlg("✏️ اكتب اسمك الأول عشان يتكتب في الشهادة"); return; } S.name=v; save(); show("s-notes"); };
+const goHome=()=>{ renderHome(); show("s-home"); };
+$("skipNotes").onclick=goHome; $("doneNotes").onclick=goHome;
+$("notesBtn").onclick=()=>show("s-notes");
+$("introBtn").onclick=()=>show("s-intro");
+$("resetBtn").onclick=()=>dlg("هيتمسح كل تقدّمك ونتايجك. متأكد؟", ()=>{ const n=S.name; S={name:n,lv:{}}; save(); renderHome(); }, "أيوه، امسح");
+if(S.name){ show("s-notes"); }
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
